@@ -160,8 +160,68 @@ public static class CatMafiaSceneBuilder
         ApplyRequestedSceneChanges(scene);
         ApplyCandleLights(scene);
         EditorSceneManager.SaveScene(scene,ScenePath);
+        CatMafiaCustomerSetup.Install();
         AssetDatabase.Refresh();
         Debug.Log("Built Cat mafia bar scene at " + ScenePath);
+    }
+
+    public static void EnsureCustomerEntry(Scene scene)
+    {
+        if (!scene.IsValid() || scene.name != "Cat mafia") return;
+        var rootObject = Resources.FindObjectsOfTypeAll<GameObject>()
+            .FirstOrDefault(go => go && go.scene == scene && go.name == "Tavern Interior");
+        var architectureObject = Resources.FindObjectsOfTypeAll<GameObject>()
+            .FirstOrDefault(go => go && go.scene == scene && go.name == "Architecture");
+        if (!rootObject || !architectureObject) return;
+
+        var wallPiece = Resources.FindObjectsOfTypeAll<GameObject>()
+            .FirstOrDefault(go => go && go.scene == scene && go.name == "Back wall left of door");
+        var wallMaterial = wallPiece ? wallPiece.GetComponent<Renderer>()?.sharedMaterial : null;
+        var oldDoor = Resources.FindObjectsOfTypeAll<GameObject>()
+            .FirstOrDefault(go => go && go.scene == scene && go.name == "Back door");
+        var doorMaterial = oldDoor ? oldDoor.GetComponent<Renderer>()?.sharedMaterial : wallMaterial;
+
+        if (!Resources.FindObjectsOfTypeAll<GameObject>().Any(go => go && go.scene == scene && go.name == "Front Wall Left of Entry"))
+        {
+            var architecture = architectureObject.transform;
+            Cube(architecture, "Front Wall Left of Entry", new Vector3(-9.5f, 2.8f, -14.78f), new Vector3(1f, 5.8f, .35f), wallMaterial);
+            Cube(architecture, "Front Wall Right of Entry", new Vector3(1.5f, 2.8f, -14.78f), new Vector3(17f, 5.8f, .35f), wallMaterial);
+            Cube(architecture, "Front Door Lintel", new Vector3(-8f, 4.4f, -14.78f), new Vector3(2f, 2.6f, .35f), wallMaterial);
+            Cube(architecture, "Front Door Frame Left", new Vector3(-9f, 1.5f, -14.55f), new Vector3(.16f, 3f, .18f), doorMaterial);
+            Cube(architecture, "Front Door Frame Right", new Vector3(-7f, 1.5f, -14.55f), new Vector3(.16f, 3f, .18f), doorMaterial);
+            Cube(architecture, "Front Door Frame Top", new Vector3(-8f, 3f, -14.55f), new Vector3(2.16f, .18f, .18f), doorMaterial);
+            var door = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            door.name = "Front Door (Open)";
+            door.transform.SetParent(architecture, false);
+            door.transform.position = new Vector3(-9f, 1.4f, -15.55f);
+            door.transform.localScale = new Vector3(.12f, 2.8f, 2f);
+            door.GetComponent<Renderer>().sharedMaterial = doorMaterial;
+        }
+
+        var navigation = Resources.FindObjectsOfTypeAll<GameObject>()
+            .FirstOrDefault(go => go && go.scene == scene && go.name == "Customer Navigation Points");
+        if (!navigation)
+        {
+            navigation = new GameObject("Customer Navigation Points");
+            navigation.transform.SetParent(rootObject.transform, false);
+        }
+        CreateNavigationPoint(scene, navigation.transform, "Customer Entrance", new Vector3(-8f, 0f, -16.2f));
+        CreateNavigationPoint(scene, navigation.transform, "Doorway Interior Point", new Vector3(-8f, 0f, -14.15f));
+        CreateNavigationPoint(scene, navigation.transform, "Bar Approach Point", new Vector3(-8f, 0f, -2.2f));
+    }
+
+    static Transform CreateNavigationPoint(Scene scene, Transform parent, string name, Vector3 position)
+    {
+        var existing = Resources.FindObjectsOfTypeAll<GameObject>()
+            .FirstOrDefault(go => go && go.scene == scene && go.name == name);
+        if (!existing)
+        {
+            existing = new GameObject(name);
+            existing.transform.SetParent(parent, false);
+            existing.transform.position = position;
+        }
+        existing.transform.position = position;
+        return existing.transform;
     }
 
     [MenuItem("Tools/Cat Mafia/Apply Physics and Stool Spacing")]
