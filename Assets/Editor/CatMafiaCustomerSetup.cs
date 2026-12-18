@@ -8,7 +8,7 @@ using UnityEngine.SceneManagement;
 
 public static class CatMafiaCustomerSetup
 {
-    const string ControllerPath = "Assets/CatMafiaCustomer.controller";
+    static readonly string[] ControllerPaths = { "Assets/CatMafiaCustomerA.controller", "Assets/CatMafiaCustomerB.controller" };
     static readonly string[] ModelPaths = { "Assets/c.fbx", "Assets/p.fbx" };
     static readonly string[] AnimationPaths = { "Assets/c.fbx", "Assets/c2.fbx", "Assets/c3.fbx", "Assets/c4.fbx", "Assets/p.fbx", "Assets/p2.fbx", "Assets/p3.fbx", "Assets/p4.fbx" };
     static readonly string[] MaterialPaths = { "Assets/CatMafiaMaterials/CatCustomerA.mat", "Assets/CatMafiaMaterials/CatCustomerB.mat" };
@@ -34,15 +34,18 @@ public static class CatMafiaCustomerSetup
         var route = serialized != null ? serialized.FindProperty("entryRoute") : null;
         var materials = serialized != null ? serialized.FindProperty("customerMaterials") : null;
         var avatars = serialized != null ? serialized.FindProperty("customerAvatars") : null;
+        var controllers = serialized != null ? serialized.FindProperty("customerControllers") : null;
         var height = serialized != null ? serialized.FindProperty("customerHeight") : null;
-        bool appearanceReady = materials != null && materials.arraySize >= ModelPaths.Length && avatars != null && avatars.arraySize >= ModelPaths.Length;
+        bool appearanceReady = materials != null && materials.arraySize >= ModelPaths.Length && avatars != null && avatars.arraySize >= ModelPaths.Length && controllers != null && controllers.arraySize >= ModelPaths.Length;
         if (appearanceReady)
             for (int i = 0; i < ModelPaths.Length; i++)
-                appearanceReady &= materials.GetArrayElementAtIndex(i).objectReferenceValue && avatars.GetArrayElementAtIndex(i).objectReferenceValue;
+                appearanceReady &= materials.GetArrayElementAtIndex(i).objectReferenceValue && avatars.GetArrayElementAtIndex(i).objectReferenceValue && controllers.GetArrayElementAtIndex(i).objectReferenceValue;
         var script = manager ? MonoScript.FromMonoBehaviour(manager) : null;
         var hasDoor = Resources.FindObjectsOfTypeAll<GameObject>()
             .Any(go => go && go.scene == scene && go.name == "Front Wall Left of Entry");
-        if (hasDoor && route != null && route.arraySize >= 2 && appearanceReady && height != null && height.floatValue >= 2.2f && script && AssetDatabase.GetAssetPath(script) == "Assets/CatMafiaBarManager.cs") return;
+        bool tablesReady = Resources.FindObjectsOfTypeAll<GameObject>().Any(go => go && go.scene == scene && go.name.StartsWith("Round Large Table") && go.GetComponent<CatMafiaRoundTable>());
+        bool tableSeatsReady = Resources.FindObjectsOfTypeAll<GameObject>().Count(go => go && go.scene == scene && go.name.StartsWith("Standard Stool") && go.GetComponent<CatMafiaChair>()) >= 32;
+        if (hasDoor && route != null && route.arraySize >= 2 && appearanceReady && tablesReady && tableSeatsReady && height != null && height.floatValue >= 2.2f && script && AssetDatabase.GetAssetPath(script) == "Assets/CatMafiaBarManager.cs") return;
         Install();
     }
 
@@ -62,6 +65,7 @@ public static class CatMafiaCustomerSetup
             if (!scene.IsValid() || scene.name != "Cat mafia") return;
         }
         CatMafiaSceneBuilder.EnsureCustomerEntry(scene);
+        CatMafiaSceneBuilder.EnsureRoundTableSeats(scene);
         foreach (string modelPath in ModelPaths.Concat(AnimationPaths).Concat(new[] { "Assets/Sitting.fbx", "Assets/Stand Up.fbx" }).Distinct())
             EnsureGenericRig(modelPath);
 
@@ -72,10 +76,14 @@ public static class CatMafiaCustomerSetup
         GameObjectUtility.RemoveMonoBehavioursWithMissingScript(setup);
         var manager = Undo.AddComponent<CatMafiaBarManager>(setup);
 
-        foreach (var go in Resources.FindObjectsOfTypeAll<GameObject>().Where(go => go.scene == scene && go.name.StartsWith("Tall Stool")))
+        foreach (var go in Resources.FindObjectsOfTypeAll<GameObject>().Where(go => go.scene == scene && (go.name.StartsWith("Tall Stool") || go.name.StartsWith("Standard Stool"))))
         {
             if (!go.GetComponent<CatMafiaChair>()) Undo.AddComponent<CatMafiaChair>(go);
         }
+        foreach (var go in Resources.FindObjectsOfTypeAll<GameObject>().Where(go => go.scene == scene && go.name.StartsWith("Round Large Table")))
+            if (!go.GetComponent<CatMafiaRoundTable>()) Undo.AddComponent<CatMafiaRoundTable>(go);
+        foreach (var table in Resources.FindObjectsOfTypeAll<CatMafiaRoundTable>())
+            if (table && table.gameObject.scene == scene) table.RegisterSeats();
 
         var entrance = GameObject.Find("Customer Entrance");
         var doorwayInterior = GameObject.Find("Doorway Interior Point");
@@ -92,7 +100,7 @@ public static class CatMafiaCustomerSetup
             Debug.LogError("Could not find the cat model FBXs at Assets/c.fbx and Assets/p.fbx.");
             return;
         }
-        var controller = BuildController();
+        var controllers = Enumerable.Range(0, models.Length).Select(BuildController).ToArray();
         var materials = BuildCustomerMaterials();
         var avatars = models.Select(GetModelAvatar).ToArray();
         for (int i = 0; i < avatars.Length; i++)
@@ -111,11 +119,17 @@ public static class CatMafiaCustomerSetup
         route.arraySize = 2;
         route.GetArrayElementAtIndex(0).objectReferenceValue = doorwayInterior.transform;
         route.GetArrayElementAtIndex(1).objectReferenceValue = barApproach.transform;
-        serialized.FindProperty("customerController").objectReferenceValue = controller;
+        var leaveRoute = serialized.FindProperty("exitRoute");
+        leaveRoute.arraySize = 2;
+        leaveRoute.GetArrayElementAtIndex(0).objectReferenceValue = barApproach.transform;
+        leaveRoute.GetArrayElementAtIndex(1).objectReferenceValue = doorwayInterior.transform;
+        var controllerProperty = serialized.FindProperty("customerControllers");
+        controllerProperty.arraySize = controllers.Length;
+        for (int i = 0; i < controllers.Length; i++) controllerProperty.GetArrayElementAtIndex(i).objectReferenceValue = controllers[i];
         serialized.FindProperty("entrance").objectReferenceValue = entrance.transform;
         serialized.FindProperty("customerHeight").floatValue = 2.2f;
         serialized.FindProperty("spawnInterval").floatValue = 14f;
-        serialized.FindProperty("maximumCustomers").intValue = 5;
+        serialized.FindProperty("maximumCustomers").intValue = 13;
         serialized.FindProperty("spawnOnPlay").boolValue = true;
         serialized.ApplyModifiedPropertiesWithoutUndo();
         var buildScenes = EditorBuildSettings.scenes.ToList();
@@ -125,26 +139,43 @@ public static class CatMafiaCustomerSetup
         EditorUtility.SetDirty(manager);
         EditorSceneManager.MarkSceneDirty(scene);
         EditorSceneManager.SaveScene(scene, scene.path);
-        Debug.Log("Installed textured, rigged cat customers with blended animations and tracked bar stools.");
+        Debug.Log("Installed textured cat customers, round table groups, registered seats, and door entry/exit routes.");
     }
 
-    static RuntimeAnimatorController BuildController()
+    [MenuItem("Tools/Cat Mafia/Report Customer Animations")]
+    static void ReportCustomerAnimations()
     {
-        var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath);
+        foreach (var path in AnimationPaths.Concat(new[] { "Assets/Sitting.fbx", "Assets/Stand Up.fbx" }).Distinct())
+        {
+            var clips = AssetDatabase.LoadAllAssetsAtPath(path).OfType<AnimationClip>()
+                .Where(clip => clip && !clip.name.StartsWith("__preview__") && clip.length > .01f).ToArray();
+            foreach (var clip in clips)
+                Debug.Log("Cat animation " + path + " | " + clip.name + " | " + clip.length.ToString("0.00") + "s | loop=" + clip.isLooping);
+        }
+    }
+
+    static RuntimeAnimatorController BuildController(int modelIndex)
+    {
+        string controllerPath = ControllerPaths[Mathf.Clamp(modelIndex, 0, ControllerPaths.Length - 1)];
+        var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(controllerPath);
         if (!controller)
         {
             Directory.CreateDirectory("Assets");
-            controller = AnimatorController.CreateAnimatorControllerAtPath(ControllerPath);
+            controller = AnimatorController.CreateAnimatorControllerAtPath(controllerPath);
         }
         var machine = controller.layers[0].stateMachine;
         foreach (var child in machine.states) machine.RemoveState(child.state);
 
-        var sitClip = FindClip("Assets/Sitting.fbx", "sit") ?? FirstClip("Assets/Sitting.fbx");
+        string sitPath = "Assets/Sitting.fbx";
+        string walkPath = modelIndex == 0 ? "Assets/c2.fbx" : "Assets/p3.fbx";
+        string idlePath = modelIndex == 0 ? "Assets/c.fbx" : "Assets/p.fbx";
+        string drinkPath = modelIndex == 0 ? "Assets/c4.fbx" : "Assets/p4.fbx";
+        var sitClip = FirstClip(sitPath) ?? FindClip("Assets/Sitting.fbx", "sit") ?? FirstClip("Assets/Sitting.fbx");
         var standClip = FindClip("Assets/Stand Up.fbx", "stand") ?? FirstClip("Assets/Stand Up.fbx");
-        var walkClip = FindClip(AnimationPaths, "walk", "run", "locomotion") ?? FirstClip("Assets/c2.fbx") ?? FirstClip("Assets/p2.fbx") ?? standClip;
-        var idleClip = FindClip(AnimationPaths, "idle", "breath", "look") ?? sitClip ?? standClip;
-        var drinkClip = FindClip(AnimationPaths, "drink", "sip", "cheers") ?? sitClip ?? idleClip;
-        var fightClip = FindClip(AnimationPaths, "fight", "punch", "attack") ?? standClip ?? walkClip;
+        var walkClip = FirstClip(walkPath) ?? standClip;
+        var idleClip = FirstClip(idlePath) ?? sitClip;
+        var drinkClip = FirstClip(drinkPath) ?? idleClip;
+        var fightClip = FindClip(AnimationPaths, "fight", "punch", "attack") ?? standClip ?? drinkClip;
         var defaultState = machine.AddState("Sit");
         defaultState.motion = sitClip ? sitClip : standClip;
         machine.defaultState = defaultState;
@@ -195,6 +226,20 @@ public static class CatMafiaCustomerSetup
         if (!importer.importAnimation) { importer.importAnimation = true; changed = true; }
         if (importer.animationType != ModelImporterAnimationType.Generic) { importer.animationType = ModelImporterAnimationType.Generic; changed = true; }
         if (importer.avatarSetup != ModelImporterAvatarSetup.CreateFromThisModel) { importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel; changed = true; }
+        bool shouldLoop = path == "Assets/c2.fbx" || path == "Assets/p3.fbx";
+        bool shouldNotLoop = path == "Assets/c3.fbx" || path == "Assets/p2.fbx" || path == "Assets/Sitting.fbx";
+        if (shouldLoop || shouldNotLoop)
+        {
+            var clips = importer.clipAnimations.Length > 0 ? importer.clipAnimations : importer.defaultClipAnimations;
+            bool clipChanged = false;
+            foreach (var clip in clips)
+            {
+                bool loop = shouldLoop;
+                if (clip.loopTime != loop) { clip.loopTime = loop; clipChanged = true; }
+                if (clip.loopPose != loop) { clip.loopPose = loop; clipChanged = true; }
+            }
+            if (clipChanged) { importer.clipAnimations = clips; changed = true; }
+        }
         if (changed) importer.SaveAndReimport();
     }
 

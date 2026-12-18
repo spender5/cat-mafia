@@ -286,7 +286,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 737893751}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &13339558 stripped
 Transform:
@@ -405,6 +408,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 43874053}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &52733434 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 559598132025834042, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
+  m_PrefabInstance: {fileID: 1602395165}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &63799319
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1318,6 +1326,16 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 187803495}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &190120024 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 963125389}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &195970394 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 559598132025834042, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
+  m_PrefabInstance: {fileID: 1638146359}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &197166322
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1799,6 +1817,89 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 223191830}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &229426615
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 491683410}
+    m_Modifications:
+    - target: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_Name
+      value: Standard Stool
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 229426618}
+  m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+--- !u!4 &229426616 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 229426615}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &229426617 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 229426615}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &229426618
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 229426617}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &236329540
 GameObject:
   m_ObjectHideFlags: 0
@@ -2054,6 +2155,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 238439532}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &251694793 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1352945368}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &255184785
 GameObject:
   m_ObjectHideFlags: 0
@@ -3003,6 +3109,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 341577601}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &348890586 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1892500881}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &353626506
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3058,7 +3169,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1460842061}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &353626507 stripped
 Transform:
@@ -3518,7 +3632,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 893416807}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &389981859 stripped
 Transform:
@@ -4184,7 +4301,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1805890565}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &444068553 stripped
 Transform:
@@ -5042,6 +5162,14 @@ Transform:
   - {fileID: 1808913056}
   - {fileID: 487094149}
   - {fileID: 1697618637}
+  - {fileID: 515244562}
+  - {fileID: 229426616}
+  - {fileID: 1327262961}
+  - {fileID: 1951758287}
+  - {fileID: 712454109}
+  - {fileID: 1306653287}
+  - {fileID: 1477210052}
+  - {fileID: 1689737582}
   m_Father: {fileID: 184333175}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &492574211
@@ -5434,6 +5562,89 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 509369843}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &515244561
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 491683410}
+    m_Modifications:
+    - target: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_Name
+      value: Standard Stool
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -8.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 515244564}
+  m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+--- !u!4 &515244562 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 515244561}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &515244563 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 515244561}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &515244564
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 515244563}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1001 &516965598
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5517,6 +5728,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
   seatPoint: {fileID: 0}
+--- !u!1 &522558542 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 559598132025834042, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
+  m_PrefabInstance: {fileID: 1815790992}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &530495652
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5703,6 +5919,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 531194584}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &535798264 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 708010166}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &560849114
 GameObject:
   m_ObjectHideFlags: 0
@@ -5999,6 +6220,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 9100074794992775766, guid: 4daecac5922e4cf46914efecc3de4129, type: 3}
   m_PrefabInstance: {fileID: 576875638}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &586986590 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1582179410}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &613025719
 GameObject:
@@ -6406,7 +6632,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1908395765}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &653880109 stripped
 Transform:
@@ -6651,13 +6880,112 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 708010171}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &708010167 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
   m_PrefabInstance: {fileID: 708010166}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &708010171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 535798264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
+--- !u!1001 &712454108
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 491683410}
+    m_Modifications:
+    - target: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_Name
+      value: Standard Stool
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -6.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -8.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 712454111}
+  m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+--- !u!4 &712454109 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 712454108}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &712454110 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 712454108}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &712454111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 712454110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &716907181
 GameObject:
   m_ObjectHideFlags: 0
@@ -6965,6 +7293,29 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9100074794992775766, guid: 4daecac5922e4cf46914efecc3de4129, type: 3}
   m_PrefabInstance: {fileID: 732303581}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &732829492 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1142753688}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &737893747 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 13339557}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &737893751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 737893747}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!21 &754385566
 Material:
   serializedVersion: 8
@@ -7482,6 +7833,11 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!1 &796316492 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1783037706}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &796787069
 GameObject:
   m_ObjectHideFlags: 0
@@ -7710,7 +8066,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 923443132}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &815820583 stripped
 Transform:
@@ -8340,6 +8699,11 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!1 &843571921 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1177344224}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &845926419
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8702,7 +9066,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 559598132025834042, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1222163759}
   m_SourcePrefab: {fileID: 100100000, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
 --- !u!4 &852073665 stripped
 Transform:
@@ -8770,6 +9137,11 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 8408523682437238075, guid: abd82548482759d4a861beaeee30554b, type: 3}
   m_PrefabInstance: {fileID: 856462137}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &864895160 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1589312833}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &865467689
 PrefabInstance:
@@ -9066,6 +9438,24 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 890035699}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &893416803 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 389981858}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &893416807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 893416803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1001 &899271880
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9121,7 +9511,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1088163764}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &899271881 stripped
 Transform:
@@ -9302,6 +9695,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 916149867}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &918287065 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 2106973455}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &923443128 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 815820582}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &923443132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 923443128}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &929821981
 GameObject:
   m_ObjectHideFlags: 0
@@ -9526,6 +9942,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 947497390}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &956081925 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 956132515}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &956132515
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9581,13 +10002,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 956132520}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &956132516 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
   m_PrefabInstance: {fileID: 956132515}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &956132520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 956081925}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &957923124
 GameObject:
   m_ObjectHideFlags: 0
@@ -9867,13 +10304,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 963125394}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &963125390 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
   m_PrefabInstance: {fileID: 963125389}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &963125394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 190120024}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &986575067
 GameObject:
   m_ObjectHideFlags: 0
@@ -11387,13 +11840,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 559598132025834042, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1881272189}
   m_SourcePrefab: {fileID: 100100000, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
 --- !u!4 &1082026255 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 905161015592706176, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
   m_PrefabInstance: {fileID: 1082026254}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1088163760 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 899271880}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1088163764
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1088163760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &1094094298
 GameObject:
   m_ObjectHideFlags: 0
@@ -12158,6 +12632,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5306224768665505525, guid: c3eeaba647afc214f91b821d38d0bf15, type: 3}
   m_PrefabInstance: {fileID: 1116040992}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1121847441 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1900483480}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1123461572
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12446,7 +12925,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2096761384}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &1135518694 stripped
 Transform:
@@ -12508,13 +12990,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1142753693}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &1142753689 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
   m_PrefabInstance: {fileID: 1142753688}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1142753693
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 732829492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1001 &1151469920
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12754,14 +13252,19 @@ MonoBehaviour:
   customerAvatars:
   - {fileID: 9000000, guid: ff669395b6e6df8419d49e6db4a79b79, type: 3}
   - {fileID: 9000000, guid: a2ba5ba555dfa0144851e1fffc0b09e6, type: 3}
-  customerController: {fileID: 9100000, guid: 2111853ebce426f40a113cc5b46c97fa, type: 2}
+  customerControllers:
+  - {fileID: 9100000, guid: d0a841146584acf4fa528d71b832251e, type: 2}
+  - {fileID: 9100000, guid: 7a38fce927525924bb98f361bcb0a8fe, type: 2}
   entrance: {fileID: 1542546584}
   entryRoute:
   - {fileID: 236329541}
   - {fileID: 796787070}
+  exitRoute:
+  - {fileID: 796787070}
+  - {fileID: 236329541}
   customerHeight: 2.2
   spawnInterval: 14
-  maximumCustomers: 5
+  maximumCustomers: 13
   spawnOnPlay: 1
 --- !u!1 &1163793932
 GameObject:
@@ -12992,13 +13495,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1177344229}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &1177344225 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
   m_PrefabInstance: {fileID: 1177344224}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1177344229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 843571921}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &1192360037
 GameObject:
   m_ObjectHideFlags: 0
@@ -13302,7 +13821,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1940401165}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &1203344942 stripped
 Transform:
@@ -13545,6 +14067,24 @@ Material:
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
+--- !u!1 &1222163755 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 559598132025834042, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
+  m_PrefabInstance: {fileID: 852073664}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1222163759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1222163755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6616645a744d1b843ab84a1fda3f6644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaRoundTable
+  seatSearchRadius: 2.55
 --- !u!1001 &1225155450
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13833,7 +14373,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 559598132025834042, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1886031279}
   m_SourcePrefab: {fileID: 100100000, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
 --- !u!4 &1232059003 stripped
 Transform:
@@ -14016,7 +14559,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 559598132025834042, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1377873626}
   m_SourcePrefab: {fileID: 100100000, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
 --- !u!4 &1251437890 stripped
 Transform:
@@ -14787,6 +15333,89 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1300547225}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1306653286
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 491683410}
+    m_Modifications:
+    - target: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_Name
+      value: Standard Stool
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -8.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1306653289}
+  m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+--- !u!4 &1306653287 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1306653286}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1306653288 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1306653286}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1306653289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1306653288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &1315017373
 GameObject:
   m_ObjectHideFlags: 0
@@ -15153,6 +15782,89 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1323126523}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1327262960
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 491683410}
+    m_Modifications:
+    - target: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_Name
+      value: Standard Stool
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -6.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1327262963}
+  m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+--- !u!4 &1327262961 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1327262960}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1327262962 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1327262960}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1327262963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1327262962}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1001 &1336229741
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -15494,7 +16206,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1840687527}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &1350991034 stripped
 Transform:
@@ -15680,13 +16395,47 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1352945373}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &1352945369 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
   m_PrefabInstance: {fileID: 1352945368}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1352945373
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 251694793}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
+--- !u!1 &1377873622 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 559598132025834042, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
+  m_PrefabInstance: {fileID: 1251437889}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1377873626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1377873622}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6616645a744d1b843ab84a1fda3f6644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaRoundTable
+  seatSearchRadius: 2.55
 --- !u!21 &1383117251
 Material:
   serializedVersion: 8
@@ -16697,6 +17446,24 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1445341935}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1460842057 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 353626506}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1460842061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1460842057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1001 &1461002789
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -17016,6 +17783,89 @@ Material:
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
+--- !u!1001 &1477210051
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 491683410}
+    m_Modifications:
+    - target: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_Name
+      value: Standard Stool
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -8.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1477210054}
+  m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+--- !u!4 &1477210052 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1477210051}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1477210053 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1477210051}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1477210054
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1477210053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &1488245567
 GameObject:
   m_ObjectHideFlags: 0
@@ -18061,13 +18911,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1582179415}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &1582179411 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
   m_PrefabInstance: {fileID: 1582179410}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1582179415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 586986590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1001 &1589312833
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18123,13 +18989,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1589312838}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &1589312834 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
   m_PrefabInstance: {fileID: 1589312833}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1589312838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864895160}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &1592729334
 GameObject:
   m_ObjectHideFlags: 0
@@ -18297,13 +19179,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 559598132025834042, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1602395170}
   m_SourcePrefab: {fileID: 100100000, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
 --- !u!4 &1602395166 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 905161015592706176, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
   m_PrefabInstance: {fileID: 1602395165}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1602395170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 52733434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6616645a744d1b843ab84a1fda3f6644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaRoundTable
+  seatSearchRadius: 2.55
 --- !u!1001 &1602560305
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -18841,6 +19739,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1621585325}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1623904091 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1671527867}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1633404011
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19017,13 +19920,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 559598132025834042, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1638146364}
   m_SourcePrefab: {fileID: 100100000, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
 --- !u!4 &1638146360 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 905161015592706176, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
   m_PrefabInstance: {fileID: 1638146359}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1638146364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 195970394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6616645a744d1b843ab84a1fda3f6644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaRoundTable
+  seatSearchRadius: 2.55
 --- !u!1 &1653322999
 GameObject:
   m_ObjectHideFlags: 0
@@ -19312,13 +20231,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1671527872}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &1671527868 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
   m_PrefabInstance: {fileID: 1671527867}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1671527872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1623904091}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1001 &1671777441
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19402,6 +20337,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
   seatPoint: {fileID: 0}
+--- !u!1 &1675368345 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 2144837171}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1681949429
 GameObject:
   m_ObjectHideFlags: 0
@@ -19514,6 +20454,89 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1681949429}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1689737581
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 491683410}
+    m_Modifications:
+    - target: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_Name
+      value: Standard Stool
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1689737584}
+  m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+--- !u!4 &1689737582 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1689737581}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1689737583 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1689737581}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1689737584
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1689737583}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &1694406469
 GameObject:
   m_ObjectHideFlags: 0
@@ -21033,13 +22056,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1783037711}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &1783037707 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
   m_PrefabInstance: {fileID: 1783037706}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1783037711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 796316492}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1001 &1789691108
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21161,6 +22200,24 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!1 &1805890561 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 444068552}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1805890565
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1805890561}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1001 &1808913055
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21399,13 +22456,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 559598132025834042, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1815790997}
   m_SourcePrefab: {fileID: 100100000, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
 --- !u!4 &1815790993 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 905161015592706176, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
   m_PrefabInstance: {fileID: 1815790992}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1815790997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 522558542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6616645a744d1b843ab84a1fda3f6644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaRoundTable
+  seatSearchRadius: 2.55
 --- !u!1 &1827067668
 GameObject:
   m_ObjectHideFlags: 0
@@ -21642,6 +22715,24 @@ Material:
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
+--- !u!1 &1840687523 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1350991033}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1840687527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840687523}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1001 &1856816050
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22178,13 +23269,52 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 559598132025834042, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2060268410}
   m_SourcePrefab: {fileID: 100100000, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
 --- !u!4 &1880208167 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 905161015592706176, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
   m_PrefabInstance: {fileID: 1880208166}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1881272185 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 559598132025834042, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
+  m_PrefabInstance: {fileID: 1082026254}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1881272189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881272185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6616645a744d1b843ab84a1fda3f6644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaRoundTable
+  seatSearchRadius: 2.55
+--- !u!1 &1886031275 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 559598132025834042, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
+  m_PrefabInstance: {fileID: 1232059002}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1886031279
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1886031275}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6616645a744d1b843ab84a1fda3f6644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaRoundTable
+  seatSearchRadius: 2.55
 --- !u!1001 &1892500881
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22240,13 +23370,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1892500886}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &1892500882 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
   m_PrefabInstance: {fileID: 1892500881}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1892500886
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 348890586}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &1896362532
 GameObject:
   m_ObjectHideFlags: 0
@@ -22414,13 +23560,47 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1900483485}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &1900483481 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
   m_PrefabInstance: {fileID: 1900483480}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1900483485
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1121847441}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
+--- !u!1 &1908395761 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 653880108}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1908395765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1908395761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &1920959448
 GameObject:
   m_ObjectHideFlags: 0
@@ -22976,6 +24156,24 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 9100074794992775766, guid: 4daecac5922e4cf46914efecc3de4129, type: 3}
   m_PrefabInstance: {fileID: 1940296211}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1940401161 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1203344941}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1940401165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1940401161}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &1943002461
 GameObject:
   m_ObjectHideFlags: 0
@@ -23088,6 +24286,89 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1943002461}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1951758286
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 491683410}
+    m_Modifications:
+    - target: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_Name
+      value: Standard Stool
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.00000004371139
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1951758289}
+  m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+--- !u!4 &1951758287 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1951758286}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1951758288 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1951758286}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1951758289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1951758288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &1973099514
 GameObject:
   m_ObjectHideFlags: 0
@@ -24218,6 +25499,24 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &2060268406 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 559598132025834042, guid: fc0c4c41abf2fb94aa320ac383543a78, type: 3}
+  m_PrefabInstance: {fileID: 1880208166}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2060268410
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2060268406}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6616645a744d1b843ab84a1fda3f6644, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaRoundTable
+  seatSearchRadius: 2.55
 --- !u!1001 &2087464859
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24280,6 +25579,24 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6015720129149269777, guid: 4e097361f870eb14facf33d94727b2c1, type: 3}
   m_PrefabInstance: {fileID: 2087464859}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2096761380 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+  m_PrefabInstance: {fileID: 1135518693}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2096761384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2096761380}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1001 &2106973455
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24335,13 +25652,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2106973460}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &2106973456 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
   m_PrefabInstance: {fileID: 2106973455}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2106973460
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 918287065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &2118147713
 GameObject:
   m_ObjectHideFlags: 0
@@ -24442,7 +25775,7 @@ Camera:
     height: 1
   near clip plane: 0.1
   far clip plane: 100
-  field of view: 48
+  field of view: 58
   orthographic: 0
   orthographic size: 5
   m_Depth: 0
@@ -24468,8 +25801,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2128455058}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.20073459, y: -0.20538493, z: 0.043084607, w: 0.9569046}
-  m_LocalPosition: {x: 7.2, y: 9.4, z: -21}
+  m_LocalRotation: {x: 0.2364286, y: -0.33766183, z: 0.088035405, w: 0.90682733}
+  m_LocalPosition: {x: 8.3, y: 8.5, z: -13.8}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -24735,13 +26068,29 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8368267214594082799, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2144837176}
   m_SourcePrefab: {fileID: 100100000, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
 --- !u!4 &2144837172 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9181113532813270357, guid: 9869e9bf9c068bc45adb06b479fe723f, type: 3}
   m_PrefabInstance: {fileID: 2144837171}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2144837176
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1675368345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaChair
+  seatPoint: {fileID: 0}
 --- !u!1 &2145677295
 GameObject:
   m_ObjectHideFlags: 0

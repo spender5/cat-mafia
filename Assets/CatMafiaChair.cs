@@ -3,6 +3,7 @@ using UnityEngine;
 public sealed class CatMafiaChair : MonoBehaviour
 {
     [SerializeField] Transform seatPoint;
+    public CatMafiaRoundTable RoundTable { get; private set; }
     void Awake()
     {
         if (seatPoint) return;
@@ -19,8 +20,19 @@ public sealed class CatMafiaChair : MonoBehaviour
         seatPoint = point.transform;
     }
     public Transform SeatPoint => seatPoint ? seatPoint : transform;
+    public Vector3 CustomerRootPoint
+    {
+        get
+        {
+            var point = SeatPoint.position;
+            point.y = transform.position.y;
+            return point;
+        }
+    }
     public CatMafiaCustomer Occupant { get; private set; }
     public bool IsOccupied => Occupant != null;
+
+    public void SetRoundTable(CatMafiaRoundTable table) { RoundTable = table; }
 
     public bool Reserve(CatMafiaCustomer customer)
     {

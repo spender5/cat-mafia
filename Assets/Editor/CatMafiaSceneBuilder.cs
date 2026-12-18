@@ -73,6 +73,7 @@ public static class CatMafiaSceneBuilder
             Prefab("Standard Stool",seating,new Vector3(tx-1.45f,0,tz),90);
             Prefab("Standard Stool",seating,new Vector3(tx+1.45f,0,tz),-90);
             Prefab("Standard Stool",seating,new Vector3(tx,0,tz-1.5f),0);
+            Prefab("Standard Stool",seating,new Vector3(tx,0,tz+1.5f),180);
             Prefab("Single Candle 2",seating,new Vector3(tx,1.6f,tz));
         }
         Prefab("Full Foam Tankard",seating,new Vector3(-6.3f,1.6f,-4.5f));
@@ -152,8 +153,8 @@ public static class CatMafiaSceneBuilder
         RenderSettings.fog=true; RenderSettings.fogColor=new Color(.12f,.075f,.08f); RenderSettings.fogMode=FogMode.ExponentialSquared; RenderSettings.fogDensity=.012f;
 
         var camera = new GameObject("Cat Mafia — Hero Camera");
-        camera.transform.position=new Vector3(7.2f,9.4f,-21f); camera.transform.LookAt(new Vector3(0,1.7f,-5f));
-        var cam=camera.AddComponent<Camera>(); cam.tag="MainCamera"; cam.fieldOfView=48; cam.clearFlags=CameraClearFlags.SolidColor; cam.backgroundColor=new Color(.075f,.045f,.06f); cam.nearClipPlane=.1f; cam.farClipPlane=100;
+        camera.transform.position=new Vector3(8.3f,8.5f,-13.8f); camera.transform.LookAt(new Vector3(0,1.4f,-4.2f));
+        var cam=camera.AddComponent<Camera>(); cam.tag="MainCamera"; cam.fieldOfView=58; cam.clearFlags=CameraClearFlags.SolidColor; cam.backgroundColor=new Color(.075f,.045f,.06f); cam.nearClipPlane=.1f; cam.farClipPlane=100;
         camera.AddComponent<AudioListener>();
         camera.AddComponent<CatMafiaMouseCamera>();
         SceneView.lastActiveSceneView?.FrameSelected();
@@ -208,6 +209,40 @@ public static class CatMafiaSceneBuilder
         CreateNavigationPoint(scene, navigation.transform, "Customer Entrance", new Vector3(-8f, 0f, -16.2f));
         CreateNavigationPoint(scene, navigation.transform, "Doorway Interior Point", new Vector3(-8f, 0f, -14.15f));
         CreateNavigationPoint(scene, navigation.transform, "Bar Approach Point", new Vector3(-8f, 0f, -2.2f));
+
+        var heroCamera = Resources.FindObjectsOfTypeAll<GameObject>()
+            .FirstOrDefault(go => go && go.scene == scene && go.name == "Cat Mafia — Hero Camera");
+        if (heroCamera)
+        {
+            heroCamera.transform.position = new Vector3(8.3f, 8.5f, -13.8f);
+            heroCamera.transform.LookAt(new Vector3(0f, 1.4f, -4.2f));
+            var camera = heroCamera.GetComponent<Camera>();
+            if (camera) camera.fieldOfView = 58f;
+        }
+    }
+
+    public static void EnsureRoundTableSeats(Scene scene)
+    {
+        if (!scene.IsValid()) return;
+        var stoolPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(Props + "Standard Stool.prefab");
+        if (!stoolPrefab) { Debug.LogError("Missing Standard Stool prefab for round table seating."); return; }
+        var objects = Resources.FindObjectsOfTypeAll<GameObject>().Where(go => go && go.scene == scene).ToArray();
+        foreach (var table in objects.Where(go => go.name.StartsWith("Round Large Table")))
+        {
+            var tablePosition = table.transform.position;
+            var tablesStools = objects.Where(go => go.name.StartsWith("Standard Stool") &&
+                Vector2.Distance(new Vector2(go.transform.position.x, go.transform.position.z), new Vector2(tablePosition.x, tablePosition.z)) < 2.3f).ToArray();
+            if (tablesStools.Length >= 4) continue;
+            var fourthSeat = table.transform.TransformPoint(new Vector3(0, 0, 1.5f));
+            if (tablesStools.Any(stool => Vector2.Distance(new Vector2(stool.transform.position.x, stool.transform.position.z), new Vector2(fourthSeat.x, fourthSeat.z)) < .35f)) continue;
+            var instance = PrefabUtility.InstantiatePrefab(stoolPrefab, scene) as GameObject;
+            if (!instance) continue;
+            Undo.RegisterCreatedObjectUndo(instance, "Add fourth round table seat");
+            instance.name = "Standard Stool";
+            if (table.transform.parent) instance.transform.SetParent(table.transform.parent, true);
+            instance.transform.SetPositionAndRotation(fourthSeat, table.transform.rotation * Quaternion.Euler(0, 180, 0));
+        }
+        EditorSceneManager.MarkSceneDirty(scene);
     }
 
     static Transform CreateNavigationPoint(Scene scene, Transform parent, string name, Vector3 position)

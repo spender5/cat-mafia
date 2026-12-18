@@ -19,19 +19,25 @@ public sealed class CatMafiaCustomer : MonoBehaviour
 
     public bool IsMafia => mafia;
     public float Drunkenness => drunk;
-    public float Frustration => frustration;
+    public float Frustration => Mathf.Pow(frustration, 1.2f);
     public string LastOrder { get; private set; } = "Waiting";
     public bool HasSecret { get; private set; }
     public int SecretValue { get; private set; }
 
     float drunk, frustration, orderTimer, secretTimer;
     bool seated, leaving, resolved;
+    bool fighting;
     Vector3 destination;
     Vector3 visualRestPosition;
     bool hasVisualRestPosition;
+    string currentAnimation;
     CatMafiaChair chair;
     Transform[] entryRoute = new Transform[0];
+    Transform[] exitRoute = new Transform[0];
+    Transform outsideEntrance;
+    int exitRouteIndex;
     int routeIndex;
+    float seatedRootOffset;
     GameObject meterCanvas;
     TextMesh orderLabel;
     Transform drunkFill, frustrationFill;
@@ -53,12 +59,12 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         labelObject.transform.localPosition = meterOffset + Vector3.up * .34f;
         orderLabel = labelObject.AddComponent<TextMesh>();
         orderLabel.font = RuntimeFont();
-        orderLabel.fontSize = 44;
-        orderLabel.characterSize = .035f;
+        orderLabel.fontSize = 24;
+        orderLabel.characterSize = .012f;
         orderLabel.anchor = TextAnchor.LowerCenter;
         orderLabel.alignment = TextAlignment.Center;
         orderLabel.color = mafia ? new Color(1f, .62f, .42f) : Color.white;
-        orderLabel.text = mafia ? "MAFIA" : "CUSTOMER";
+        orderLabel.text = mafia ? "MAFIA" : "";
         orderTimer = Random.Range(3f, 6f);
         SetAnimation("Walk");
     }
@@ -82,9 +88,10 @@ public sealed class CatMafiaCustomer : MonoBehaviour
     void Update()
     {
         if (resolved) return;
+        if (fighting) return;
         if (seated && chair)
         {
-            transform.position = chair.SeatPoint.position;
+            transform.position = chair.CustomerRootPoint + Vector3.up * seatedRootOffset;
             transform.rotation = chair.SeatPoint.rotation;
         }
         if (!seated)
@@ -92,15 +99,15 @@ public sealed class CatMafiaCustomer : MonoBehaviour
             MoveToDestination();
             AnimateBody();
             if (chair && HorizontalDistance(transform.position, chair.SeatPoint.position) < .2f) SitDown();
-            else if (leaving && HorizontalDistance(transform.position, destination) < .25f) ResolveAndDestroy();
+            else if (leaving && exitRouteIndex >= exitRoute.Length && HorizontalDistance(transform.position, destination) < .25f) ResolveAndDestroy();
             return;
         }
         AnimateBody();
 
-        frustration = Mathf.Clamp01(frustration + frustrationGrowth * Mathf.Pow(Mathf.Max(frustration, .15f), .2f) * Time.deltaTime - frustrationDecay * Time.deltaTime);
+        frustration = Mathf.Clamp01(frustration + (frustrationGrowth - frustrationDecay) * Time.deltaTime);
         orderTimer -= Time.deltaTime;
         if (orderTimer <= 0f) ConsumeOrder();
-        if (mafia && drunk >= .8f && frustration < .4f)
+        if (mafia && drunk >= .8f && Frustration < .4f)
         {
             secretTimer += Time.deltaTime;
             if (secretTimer > 9f && !HasSecret)
@@ -121,31 +128,41 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         UpdateMeters();
         if (orderLabel)
         {
-            orderLabel.text = (mafia ? "MAFIA" : "CUSTOMER") + " · " + LastOrder;
+            orderLabel.text = (mafia ? "MAFIA · " : "") + LastOrder;
             if (Camera.main) orderLabel.transform.rotation = Quaternion.LookRotation(orderLabel.transform.position - Camera.main.transform.position);
         }
     }
 
     void MoveToDestination()
     {
-        if (leaving) { }
-        else if (entryRoute != null && routeIndex < entryRoute.Length && entryRoute[routeIndex])
+        if (leaving)
         {
-            destination = entryRoute[routeIndex].position;
-            Vector3 waypointDelta = destination - transform.position;
-            waypointDelta.y = 0;
-            if (waypointDelta.sqrMagnitude < .09f)
+            while (exitRouteIndex < exitRoute.Length && !exitRoute[exitRouteIndex]) exitRouteIndex++;
+            destination = exitRouteIndex < exitRoute.Length ? exitRoute[exitRouteIndex].position : outsideEntrance ? outsideEntrance.position : destination;
+            if (HorizontalDistance(transform.position, destination) < .3f && exitRouteIndex < exitRoute.Length)
+            {
+                exitRouteIndex++;
+                return;
+            }
+        }
+        else
+        {
+            if (entryRoute == null) entryRoute = new Transform[0];
+            while (routeIndex < entryRoute.Length && !entryRoute[routeIndex]) routeIndex++;
+            if (routeIndex < entryRoute.Length) destination = entryRoute[routeIndex].position;
+            if (routeIndex < entryRoute.Length && HorizontalDistance(transform.position, destination) < .3f)
             {
                 routeIndex++;
                 return;
             }
+            if (routeIndex >= entryRoute.Length && chair) destination = chair.CustomerRootPoint;
         }
-        else if (chair) destination = chair.SeatPoint.position;
         Vector3 current = transform.position;
         Vector3 horizontalDestination = new Vector3(destination.x, current.y, destination.z);
         Vector3 delta = horizontalDestination - current;
         if (delta.sqrMagnitude > .02f)
         {
+            SetAnimation("Walk");
             transform.position = Vector3.MoveTowards(current, horizontalDestination, walkSpeed * Time.deltaTime);
             transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(delta), Time.deltaTime * 6f);
         }
@@ -158,20 +175,33 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         return Vector3.Distance(a, b);
     }
 
-    public bool AssignChair(CatMafiaChair target, Transform[] waypoints)
+    public bool AssignChair(CatMafiaChair target, Transform[] waypoints, Transform[] leaveWaypoints, Transform entrance)
     {
         if (!target || !target.Reserve(this)) return false;
         chair = target;
         entryRoute = waypoints ?? new Transform[0];
+        exitRoute = leaveWaypoints ?? new Transform[0];
+        outsideEntrance = entrance;
         routeIndex = 0;
+        exitRouteIndex = 0;
         destination = entryRoute.Length > 0 && entryRoute[0] ? entryRoute[0].position : target.SeatPoint.position;
         return true;
     }
 
+    public void CancelBeforeSeating()
+    {
+        if (chair) chair.Release(this);
+        chair = null;
+        resolved = true;
+        Destroy(gameObject);
+    }
+
     void SitDown()
     {
+        if (!chair || seated) return;
         seated = true;
-        transform.position = chair.SeatPoint.position;
+        seatedRootOffset = 0f;
+        transform.position = chair.CustomerRootPoint;
         transform.rotation = chair.SeatPoint.rotation;
         SetAnimation("Sit");
         orderTimer = Random.Range(2f, 4f);
@@ -220,21 +250,24 @@ public sealed class CatMafiaCustomer : MonoBehaviour
     void BeginLeave(string reason)
     {
         if (leaving || resolved) return;
-        leaving = true; seated = false; LastOrder = reason;
+        leaving = true; seated = false; fighting = false; LastOrder = reason;
         if (chair) chair.Release(this);
         chair = null;
-        destination = new Vector3(transform.position.x > 0 ? 8.5f : -8.5f, transform.position.y, 3.8f);
+        routeIndex = 0;
+        exitRouteIndex = 0;
+        if (exitRoute.Length == 0 && outsideEntrance) exitRoute = new[] { outsideEntrance };
+        destination = exitRoute.Length > 0 && exitRoute[0] ? exitRoute[0].position : outsideEntrance ? outsideEntrance.position : transform.position;
         SetAnimation("Walk");
     }
 
     void StartFight()
     {
         if (resolved) return;
-        resolved = true; LastOrder = "Starts a fight";
+        fighting = true; seated = false; LastOrder = "Starts a fight";
         SetAnimation("Fight");
         if (chair) chair.Release(this);
         chair = null;
-        foreach (var other in FindObjectsByType<CatMafiaCustomer>(FindObjectsSortMode.None))
+        foreach (var other in FindObjectsByType<CatMafiaCustomer>())
             if (other != this) other.BeginLeave("Customers flee from the fight");
         StartCoroutine(FightExit());
     }
@@ -251,7 +284,7 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         var collider = puddle.GetComponent<Collider>();
         if (collider) Destroy(collider);
         Destroy(puddle, 14f);
-        foreach (var other in FindObjectsByType<CatMafiaCustomer>(FindObjectsSortMode.None))
+        foreach (var other in FindObjectsByType<CatMafiaCustomer>())
             if (other != this) other.BeginLeave("Leaves disgusted after someone vomits");
         BeginLeave("Throws up and leaves");
     }
@@ -259,7 +292,7 @@ public sealed class CatMafiaCustomer : MonoBehaviour
     IEnumerator FightExit()
     {
         yield return new WaitForSeconds(2.4f);
-        Destroy(gameObject);
+        BeginLeave("Leaves after the fight");
     }
 
     void ResolveAndDestroy()
@@ -279,18 +312,20 @@ public sealed class CatMafiaCustomer : MonoBehaviour
 
     void SetAnimation(string action)
     {
-        if (!animator) return;
+        if (!animator || currentAnimation == action) return;
         foreach (var parameter in animator.parameters)
             if (parameter.type == AnimatorControllerParameterType.Bool)
                 animator.SetBool(parameter.name, false);
-        if (animator.HasState(0, Animator.StringToHash(action))) animator.CrossFadeInFixedTime(action, .24f, 0);
+        if (!animator.HasState(0, Animator.StringToHash(action))) return;
+        currentAnimation = action;
+        animator.CrossFadeInFixedTime(action, .24f, 0);
     }
 
     void AnimateBody()
     {
         if (!visualRoot || !hasVisualRestPosition) return;
-        float amplitude = seated ? .008f : .035f;
-        float bob = Mathf.Sin(Time.time * (seated ? 2.4f : 10f)) * amplitude;
+        float amplitude = seated ? .003f : 0f;
+        float bob = Mathf.Sin(Time.time * 2.4f) * amplitude;
         visualRoot.localPosition = visualRestPosition + Vector3.up * bob;
     }
 
@@ -348,7 +383,7 @@ public sealed class CatMafiaCustomer : MonoBehaviour
     void UpdateMeters()
     {
         SetFill(drunkFill, drunk);
-        SetFill(frustrationFill, frustration);
+        SetFill(frustrationFill, Mathf.Pow(frustration, 1.2f));
         if (meterCanvas && Camera.main) meterCanvas.transform.rotation = Quaternion.LookRotation(meterCanvas.transform.position - Camera.main.transform.position);
     }
 

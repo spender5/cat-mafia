@@ -9,14 +9,15 @@ public sealed class CatMafiaBarManager : MonoBehaviour
     [SerializeField] GameObject[] catModels;
     [SerializeField] Material[] customerMaterials;
     [SerializeField] Avatar[] customerAvatars;
-    [SerializeField] RuntimeAnimatorController customerController;
+    [SerializeField] RuntimeAnimatorController[] customerControllers;
     [SerializeField] Transform entrance;
     [SerializeField] Transform[] entryRoute = new Transform[0];
+    [SerializeField] Transform[] exitRoute = new Transform[0];
     [SerializeField] float customerHeight = 2.2f;
     [SerializeField] float spawnInterval = 14f;
-    [SerializeField] int maximumCustomers = 5;
+    [SerializeField] int maximumCustomers = 13;
     [SerializeField] bool spawnOnPlay = true;
-    float spawnTimer = 2f;
+    float spawnTimer;
     int spawnCount;
     string spawnStatus = "Waiting for first customer";
     readonly List<CatMafiaChair> chairs = new List<CatMafiaChair>();
@@ -24,7 +25,8 @@ public sealed class CatMafiaBarManager : MonoBehaviour
     void Start()
     {
         RefreshChairs();
-        if (spawnOnPlay && !SpawnCustomer())
+        spawnTimer = spawnInterval;
+        if (spawnOnPlay && !SpawnTableGroup() && !SpawnCustomer())
         {
             if (catModels == null || catModels.Length == 0)
                 spawnStatus = "No cat models assigned";
@@ -53,13 +55,19 @@ public sealed class CatMafiaBarManager : MonoBehaviour
             }
         }
         spawnTimer -= Time.deltaTime;
-        if (spawnTimer <= 0f) { spawnTimer = spawnInterval; if (spawnOnPlay) SpawnCustomer(); }
+        if (spawnTimer <= 0f)
+        {
+            spawnTimer = spawnInterval;
+            if (spawnOnPlay && !SpawnTableGroup()) SpawnCustomer();
+        }
     }
 
     public void RefreshChairs()
     {
         chairs.Clear();
-        chairs.AddRange(FindObjectsByType<CatMafiaChair>(FindObjectsSortMode.None));
+        chairs.AddRange(FindObjectsByType<CatMafiaChair>());
+        foreach (var table in FindObjectsByType<CatMafiaRoundTable>())
+            if (table) table.RegisterSeats();
     }
 
     public CatMafiaCustomer SpawnCustomer()
@@ -69,18 +77,66 @@ public sealed class CatMafiaBarManager : MonoBehaviour
         foreach (var candidateModel in catModels)
             if (candidateModel) usableModels.Add(candidateModel);
         if (usableModels.Count == 0) return null;
-        var occupiedCustomers = FindObjectsByType<CatMafiaCustomer>(FindObjectsSortMode.None);
+        var occupiedCustomers = FindObjectsByType<CatMafiaCustomer>();
         if (occupiedCustomers.Length >= maximumCustomers) return null;
         if (chairs.Count == 0) RefreshChairs();
         CatMafiaChair chair = null;
-        foreach (var candidate in chairs) if (candidate && !candidate.IsOccupied) { chair = candidate; break; }
+        foreach (var candidate in chairs)
+            if (candidate && candidate.RoundTable == null && !candidate.IsOccupied) { chair = candidate; break; }
         if (!chair) return null;
 
+        bool isMafia = Random.value < .18f;
+        return SpawnAtChair(chair, isMafia, usableModels, 0);
+    }
+
+    bool SpawnTableGroup()
+    {
+        var tables = FindObjectsByType<CatMafiaRoundTable>();
+        if (tables.Length == 0 || catModels == null) return false;
+        var usableModels = new List<GameObject>();
+        foreach (var candidateModel in catModels) if (candidateModel) usableModels.Add(candidateModel);
+        if (usableModels.Count == 0) return false;
+        int occupiedCount = FindObjectsByType<CatMafiaCustomer>().Length;
+        if (occupiedCount + 4 > maximumCustomers) return false;
+
+        foreach (var table in tables)
+        {
+            if (!table) continue;
+            var group = table.GetFreeGroup();
+            if (group.Count != 4) continue;
+            var spawned = new List<CatMafiaCustomer>(4);
+            bool groupSucceeded = true;
+            for (int i = 0; i < group.Count; i++)
+            {
+                var customer = SpawnAtChair(group[i], false, usableModels, i);
+                if (!customer) { groupSucceeded = false; break; }
+                spawned.Add(customer);
+            }
+            if (groupSucceeded)
+            {
+                spawnStatus = "Four normal customers arrived at a round table";
+                return true;
+            }
+            foreach (var customer in spawned) if (customer) customer.CancelBeforeSeating();
+            return false;
+        }
+        return false;
+    }
+
+    CatMafiaCustomer SpawnAtChair(CatMafiaChair chair, bool isMafia, List<GameObject> usableModels, int queueIndex)
+    {
+        if (!chair || chair.IsOccupied) return null;
         int modelIndex = Random.Range(0, usableModels.Count);
         var model = usableModels[modelIndex];
-        bool isMafia = spawnCount++ % 2 == 1;
+        if (isMafia) spawnCount++;
         var customer = new GameObject(isMafia ? "Mafia Cat Customer" : "Tavern Cat Customer");
-        customer.transform.position = entrance ? entrance.position : chair.SeatPoint.position + Vector3.back * 3f;
+        customer.transform.position = entrance ? entrance.position : chair.CustomerRootPoint + Vector3.back * 3f;
+        if (entrance && queueIndex > 0 && entryRoute != null && entryRoute.Length > 0 && entryRoute[0])
+        {
+            Vector3 outward = entrance.position - entryRoute[0].position;
+            outward.y = 0f;
+            if (outward.sqrMagnitude > .01f) customer.transform.position += outward.normalized * (queueIndex * .9f);
+        }
         customer.transform.rotation = Quaternion.identity;
         var visual = Instantiate(model, customer.transform);
         visual.name = model.name;
@@ -117,11 +173,12 @@ public sealed class CatMafiaBarManager : MonoBehaviour
         if (!animator) animator = visual.AddComponent<Animator>();
         if (customerAvatars != null && modelIndex < customerAvatars.Length && customerAvatars[modelIndex])
             animator.avatar = customerAvatars[modelIndex];
-        if (customerController) animator.runtimeAnimatorController = customerController;
+        if (customerControllers != null && modelIndex < customerControllers.Length && customerControllers[modelIndex])
+            animator.runtimeAnimatorController = customerControllers[modelIndex];
         animator.applyRootMotion = false;
         animator.enabled = true;
         agent.Configure(isMafia, visual.transform, animator);
-        if (!agent.AssignChair(chair, entryRoute)) { Destroy(customer); return null; }
+        if (!agent.AssignChair(chair, entryRoute, exitRoute, entrance)) { Destroy(customer); return null; }
         spawnStatus = isMafia ? "Mafia customer arrived" : "Customer arrived";
         return agent;
     }
