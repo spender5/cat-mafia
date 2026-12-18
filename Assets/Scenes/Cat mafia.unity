@@ -12710,7 +12710,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1163065983}
-  - component: {fileID: 1163065982}
+  - component: {fileID: 1163065984}
   m_Layer: 0
   m_Name: Cat Customer System
   m_TagString: Untagged
@@ -12718,30 +12718,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1163065982
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1163065981}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e85cdcf3547d0641bca4c65c605f84c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaBarManager
-  catModels:
-  - {fileID: 919132149155446097, guid: ff669395b6e6df8419d49e6db4a79b79, type: 3}
-  - {fileID: 919132149155446097, guid: a2ba5ba555dfa0144851e1fffc0b09e6, type: 3}
-  customerController: {fileID: 9100000, guid: 2111853ebce426f40a113cc5b46c97fa, type: 2}
-  entrance: {fileID: 1542546584}
-  entryRoute:
-  - {fileID: 236329541}
-  - {fileID: 796787070}
-  customerHeight: 1.25
-  spawnInterval: 14
-  maximumCustomers: 5
-  spawnOnPlay: 1
 --- !u!4 &1163065983
 Transform:
   m_ObjectHideFlags: 0
@@ -12757,6 +12733,36 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1163065984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1163065981}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fbec30ed0cf94fa2af1f8caed3e8e713, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CatMafiaBarManager
+  catModels:
+  - {fileID: 919132149155446097, guid: ff669395b6e6df8419d49e6db4a79b79, type: 3}
+  - {fileID: 919132149155446097, guid: a2ba5ba555dfa0144851e1fffc0b09e6, type: 3}
+  customerMaterials:
+  - {fileID: 2100000, guid: 3ee68390df4409d43a04d0dde3a1a428, type: 2}
+  - {fileID: 2100000, guid: 8bdc5162f214e3e47912ebc4ada50f3a, type: 2}
+  customerAvatars:
+  - {fileID: 9000000, guid: ff669395b6e6df8419d49e6db4a79b79, type: 3}
+  - {fileID: 9000000, guid: a2ba5ba555dfa0144851e1fffc0b09e6, type: 3}
+  customerController: {fileID: 9100000, guid: 2111853ebce426f40a113cc5b46c97fa, type: 2}
+  entrance: {fileID: 1542546584}
+  entryRoute:
+  - {fileID: 236329541}
+  - {fileID: 796787070}
+  customerHeight: 2.2
+  spawnInterval: 14
+  maximumCustomers: 5
+  spawnOnPlay: 1
 --- !u!1 &1163793932
 GameObject:
   m_ObjectHideFlags: 0
@@ -20314,21 +20320,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6015720129149269777, guid: 4e097361f870eb14facf33d94727b2c1, type: 3}
   m_PrefabInstance: {fileID: 1737081471}
   m_PrefabAsset: {fileID: 0}
---- !u!115 &1744748983
-MonoScript:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 7
-  m_DefaultReferences: {}
-  m_Icon: {fileID: 0}
-  m_Type: 0
-  m_ExecutionOrder: 0
-  m_ClassName: CatMafiaBarManager
-  m_Namespace: 
-  m_AssemblyName: Assembly-CSharp
 --- !u!1 &1744987901
 GameObject:
   m_ObjectHideFlags: 0
