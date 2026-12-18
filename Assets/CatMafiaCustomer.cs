@@ -91,8 +91,8 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         {
             MoveToDestination();
             AnimateBody();
-            if (chair && Vector3.Distance(transform.position, chair.SeatPoint.position) < .12f) SitDown();
-            else if (leaving && Vector3.Distance(transform.position, destination) < .25f) ResolveAndDestroy();
+            if (chair && HorizontalDistance(transform.position, chair.SeatPoint.position) < .2f) SitDown();
+            else if (leaving && HorizontalDistance(transform.position, destination) < .25f) ResolveAndDestroy();
             return;
         }
         AnimateBody();
@@ -141,13 +141,21 @@ public sealed class CatMafiaCustomer : MonoBehaviour
             }
         }
         else if (chair) destination = chair.SeatPoint.position;
-        Vector3 delta = destination - transform.position;
-        delta.y = 0;
+        Vector3 current = transform.position;
+        Vector3 horizontalDestination = new Vector3(destination.x, current.y, destination.z);
+        Vector3 delta = horizontalDestination - current;
         if (delta.sqrMagnitude > .02f)
         {
-            transform.position += delta.normalized * walkSpeed * Time.deltaTime;
+            transform.position = Vector3.MoveTowards(current, horizontalDestination, walkSpeed * Time.deltaTime);
             transform.rotation = Quaternion.Slerp(transform.rotation, Quaternion.LookRotation(delta), Time.deltaTime * 6f);
         }
+    }
+
+    static float HorizontalDistance(Vector3 a, Vector3 b)
+    {
+        a.y = 0;
+        b.y = 0;
+        return Vector3.Distance(a, b);
     }
 
     public bool AssignChair(CatMafiaChair target, Transform[] waypoints)
