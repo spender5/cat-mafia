@@ -13,6 +13,7 @@ public sealed class CatMafiaRoundTable : MonoBehaviour
         foreach (var chair in FindObjectsByType<CatMafiaChair>())
         {
             if (!chair) continue;
+            if (chair.RoundTable != this) continue;
             var offset = chair.transform.position - transform.position;
             offset = Vector3.ProjectOnPlane(offset, Up);
             if (offset.sqrMagnitude <= seatSearchRadius * seatSearchRadius) nearbyChairs.Add(chair);
@@ -28,18 +29,35 @@ public sealed class CatMafiaRoundTable : MonoBehaviour
         var group = new List<CatMafiaChair>(4);
         foreach (var chair in nearbyChairs)
         {
-            if (chair.IsOccupied) return new List<CatMafiaChair>();
+            if (chair.IsOccupied) continue;
             group.Add(chair);
+            if (group.Count == 4) break;
         }
         return group.Count == 4 ? group : new List<CatMafiaChair>();
     }
 
     public void RegisterSeats()
     {
+        var tables = FindObjectsByType<CatMafiaRoundTable>();
         foreach (var chair in FindObjectsByType<CatMafiaChair>())
         {
-            var offset = Vector3.ProjectOnPlane(chair.transform.position - transform.position, Up);
-            if (offset.sqrMagnitude <= seatSearchRadius * seatSearchRadius) chair.SetRoundTable(this);
+            CatMafiaRoundTable nearest = null;
+            float nearestDistance = float.PositiveInfinity;
+            foreach (var table in tables)
+            {
+                if (!table) continue;
+                float distance = table.SeatDistanceSquared(chair.transform.position);
+                if (distance >= nearestDistance) continue;
+                nearest = table;
+                nearestDistance = distance;
+            }
+            chair.SetRoundTable(nearest);
         }
+    }
+
+    public float SeatDistanceSquared(Vector3 position)
+    {
+        var offset = Vector3.ProjectOnPlane(position - transform.position, Up);
+        return offset.sqrMagnitude <= seatSearchRadius * seatSearchRadius ? offset.sqrMagnitude : float.PositiveInfinity;
     }
 }

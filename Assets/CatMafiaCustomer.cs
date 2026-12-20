@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-public enum CatDrink { Beer, Wine, Shot, DoubleShot, Catnip }
+public enum CatDrink { Beer, Wine, Shot, DoubleShot }
 
 public sealed class CatMafiaCustomer : MonoBehaviour
 {
@@ -14,19 +14,19 @@ public sealed class CatMafiaCustomer : MonoBehaviour
     [SerializeField] float walkSpeed = 2.2f;
     [Header("Meters")]
     [SerializeField] Vector3 meterOffset = new Vector3(0, 2.45f, 0);
-    [SerializeField] float frustrationGrowth = .005f;
-    [SerializeField] float frustrationDecay = .001f;
 
     public bool IsMafia => mafia;
     public float Drunkenness => drunk;
-    public float Frustration => Mathf.Pow(frustration, 1.2f);
     public string LastOrder { get; private set; } = "Waiting";
+    public bool HasPendingOrder => hasPendingOrder;
+    public CatDrink PendingOrder => pendingOrder;
     public bool HasSecret { get; private set; }
     public int SecretValue { get; private set; }
 
-    float drunk, frustration, orderTimer, secretTimer;
+    float drunk, orderTimer, secretTimer;
     bool seated, leaving, resolved;
-    bool fighting;
+    bool hasPendingOrder, drinking;
+    CatDrink pendingOrder;
     Vector3 destination;
     Vector3 visualRestPosition;
     bool hasVisualRestPosition;
@@ -40,9 +40,8 @@ public sealed class CatMafiaCustomer : MonoBehaviour
     float seatedRootOffset;
     GameObject meterCanvas;
     TextMesh orderLabel;
-    Transform drunkFill, frustrationFill;
+    Transform drunkFill;
     static readonly Color DrunkColor = new Color(.38f, .72f, 1f);
-    static readonly Color FrustrationColor = new Color(1f, .34f, .22f);
 
     void Start()
     {
@@ -87,8 +86,8 @@ public sealed class CatMafiaCustomer : MonoBehaviour
 
     void Update()
     {
+        if (!meterCanvas || !drunkFill) BuildMeters();
         if (resolved) return;
-        if (fighting) return;
         if (seated && chair)
         {
             transform.position = chair.CustomerRootPoint + Vector3.up * seatedRootOffset;
@@ -104,10 +103,12 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         }
         AnimateBody();
 
-        frustration = Mathf.Clamp01(frustration + (frustrationGrowth - frustrationDecay) * Time.deltaTime);
-        orderTimer -= Time.deltaTime;
-        if (orderTimer <= 0f) ConsumeOrder();
-        if (mafia && drunk >= .8f && Frustration < .4f)
+        if (!hasPendingOrder)
+        {
+            orderTimer -= Time.deltaTime;
+            if (orderTimer <= 0f) PlaceOrder();
+        }
+        if (mafia && drunk >= .8f)
         {
             secretTimer += Time.deltaTime;
             if (secretTimer > 9f && !HasSecret)
@@ -119,12 +120,7 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         }
         else secretTimer = 0f;
 
-        if (drunk >= 1f) VomitAndLeave();
-        else if (frustration >= 1f)
-        {
-            if (drunk < .5f) BeginLeave("Leaves in frustration");
-            else StartFight();
-        }
+        if (drunk >= 1f && !drinking) VomitAndLeave();
         UpdateMeters();
         if (orderLabel)
         {
@@ -207,25 +203,39 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         orderTimer = Random.Range(2f, 4f);
     }
 
-    void ConsumeOrder()
+    void PlaceOrder()
     {
-        CatDrink order = ChooseOrder();
-        LastOrder = order.ToString();
-        drunk = Mathf.Clamp01(drunk + DrinkStrength(order));
-        if (order == CatDrink.Catnip) frustration = Mathf.Max(0, frustration - .18f);
+        pendingOrder = ChooseOrder();
+        hasPendingOrder = true;
+        LastOrder = "Orders " + pendingOrder;
+    }
+
+    public bool ServeDrink(CatDrink drink)
+    {
+        if (!seated || leaving || resolved || drinking || !hasPendingOrder || drink != pendingOrder)
+            return false;
+
+        float strength = DrinkStrength(drink);
+        if (strength <= 0f) return false;
+
+        hasPendingOrder = false;
+        drinking = true;
+        drunk = Mathf.Clamp01(drunk + strength);
+        LastOrder = "Drinks " + drink;
         orderTimer = Random.Range(5.5f, 9f);
+        UpdateMeters();
         SetAnimation("Drink");
         StartCoroutine(ReturnToSit());
+        return true;
     }
 
     CatDrink ChooseOrder()
     {
-        if (drunk > .72f) return Random.value < .65f ? CatDrink.Catnip : CatDrink.Beer;
+        if (drunk > .72f) return Random.value < .7f ? CatDrink.Beer : CatDrink.Wine;
         float roll = Random.value;
-        if (roll < .10f) return CatDrink.Catnip;
-        if (roll < .48f) return CatDrink.Beer;
-        if (roll < .75f) return CatDrink.Wine;
-        if (roll < .94f) return CatDrink.Shot;
+        if (roll < .38f) return CatDrink.Beer;
+        if (roll < .66f) return CatDrink.Wine;
+        if (roll < .9f) return CatDrink.Shot;
         return CatDrink.DoubleShot;
     }
 
@@ -237,20 +247,23 @@ public sealed class CatMafiaCustomer : MonoBehaviour
             case CatDrink.Wine: return .12f;
             case CatDrink.Shot: return .28f;
             case CatDrink.DoubleShot: return .48f;
-            default: return .025f;
+            default: return 0f;
         }
     }
 
     IEnumerator ReturnToSit()
     {
         yield return new WaitForSeconds(1.1f);
-        if (seated && !resolved) SetAnimation("Sit");
+        drinking = false;
+        if (!seated || resolved) yield break;
+        if (drunk >= 1f) VomitAndLeave();
+        else SetAnimation("Sit");
     }
 
     void BeginLeave(string reason)
     {
         if (leaving || resolved) return;
-        leaving = true; seated = false; fighting = false; LastOrder = reason;
+        leaving = true; seated = false; drinking = false; hasPendingOrder = false; LastOrder = reason;
         if (chair) chair.Release(this);
         chair = null;
         routeIndex = 0;
@@ -258,18 +271,6 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         if (exitRoute.Length == 0 && outsideEntrance) exitRoute = new[] { outsideEntrance };
         destination = exitRoute.Length > 0 && exitRoute[0] ? exitRoute[0].position : outsideEntrance ? outsideEntrance.position : transform.position;
         SetAnimation("Walk");
-    }
-
-    void StartFight()
-    {
-        if (resolved) return;
-        fighting = true; seated = false; LastOrder = "Starts a fight";
-        SetAnimation("Fight");
-        if (chair) chair.Release(this);
-        chair = null;
-        foreach (var other in FindObjectsByType<CatMafiaCustomer>())
-            if (other != this) other.BeginLeave("Customers flee from the fight");
-        StartCoroutine(FightExit());
     }
 
     void VomitAndLeave()
@@ -284,15 +285,7 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         var collider = puddle.GetComponent<Collider>();
         if (collider) Destroy(collider);
         Destroy(puddle, 14f);
-        foreach (var other in FindObjectsByType<CatMafiaCustomer>())
-            if (other != this) other.BeginLeave("Leaves disgusted after someone vomits");
         BeginLeave("Throws up and leaves");
-    }
-
-    IEnumerator FightExit()
-    {
-        yield return new WaitForSeconds(2.4f);
-        BeginLeave("Leaves after the fight");
     }
 
     void ResolveAndDestroy()
@@ -336,6 +329,11 @@ public sealed class CatMafiaCustomer : MonoBehaviour
 
     void BuildMeters()
     {
+        for (int i = transform.childCount - 1; i >= 0; i--)
+        {
+            var child = transform.GetChild(i);
+            if (child.name == "Customer meters") Destroy(child.gameObject);
+        }
         meterCanvas = new GameObject("Customer meters");
         meterCanvas.transform.SetParent(transform, false);
         meterCanvas.transform.localPosition = meterOffset;
@@ -343,11 +341,9 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         var canvas = meterCanvas.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.WorldSpace;
         canvas.transform.localScale = Vector3.one * .008f;
-        var rect = canvas.GetComponent<RectTransform>(); rect.sizeDelta = new Vector2(170, 42);
-        drunkFill = MakeMeterBar(canvas.transform, new Vector2(25, 10), DrunkColor);
-        frustrationFill = MakeMeterBar(canvas.transform, new Vector2(25, -10), FrustrationColor);
-        MakeMeterLabel(canvas.transform, "DRUNK", new Vector2(-67, 10));
-        MakeMeterLabel(canvas.transform, "FRUSTRATION", new Vector2(-62, -10));
+        var rect = canvas.GetComponent<RectTransform>(); rect.sizeDelta = new Vector2(180, 24);
+        drunkFill = MakeMeterBar(canvas.transform, new Vector2(25, 0), DrunkColor);
+        MakeMeterLabel(canvas.transform, "DRUNKNESS", new Vector2(-67, 0));
     }
 
     static void MakeMeterLabel(Transform parent, string value, Vector2 position)
@@ -355,7 +351,7 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         var label = new GameObject(value, typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
         label.transform.SetParent(parent, false);
         var rect = label.GetComponent<RectTransform>();
-        rect.sizeDelta = new Vector2(46, 12);
+        rect.sizeDelta = new Vector2(58, 12);
         rect.anchoredPosition = position;
         var text = label.GetComponent<Text>();
         text.text = value;
@@ -383,7 +379,6 @@ public sealed class CatMafiaCustomer : MonoBehaviour
     void UpdateMeters()
     {
         SetFill(drunkFill, drunk);
-        SetFill(frustrationFill, Mathf.Pow(frustration, 1.2f));
         if (meterCanvas && Camera.main) meterCanvas.transform.rotation = Quaternion.LookRotation(meterCanvas.transform.position - Camera.main.transform.position);
     }
 

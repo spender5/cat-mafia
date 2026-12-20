@@ -41,11 +41,12 @@ public static class CatMafiaCustomerSetup
             for (int i = 0; i < ModelPaths.Length; i++)
                 appearanceReady &= materials.GetArrayElementAtIndex(i).objectReferenceValue && avatars.GetArrayElementAtIndex(i).objectReferenceValue && controllers.GetArrayElementAtIndex(i).objectReferenceValue;
         var script = manager ? MonoScript.FromMonoBehaviour(manager) : null;
+        bool animationsReady = CustomerAnimationsReady();
         var hasDoor = Resources.FindObjectsOfTypeAll<GameObject>()
             .Any(go => go && go.scene == scene && go.name == "Front Wall Left of Entry");
         bool tablesReady = Resources.FindObjectsOfTypeAll<GameObject>().Any(go => go && go.scene == scene && go.name.StartsWith("Round Large Table") && go.GetComponent<CatMafiaRoundTable>());
         bool tableSeatsReady = Resources.FindObjectsOfTypeAll<GameObject>().Count(go => go && go.scene == scene && go.name.StartsWith("Standard Stool") && go.GetComponent<CatMafiaChair>()) >= 32;
-        if (hasDoor && route != null && route.arraySize >= 2 && appearanceReady && tablesReady && tableSeatsReady && height != null && height.floatValue >= 2.2f && script && AssetDatabase.GetAssetPath(script) == "Assets/CatMafiaBarManager.cs") return;
+        if (hasDoor && route != null && route.arraySize >= 2 && appearanceReady && animationsReady && tablesReady && tableSeatsReady && height != null && height.floatValue >= 2.2f && script && AssetDatabase.GetAssetPath(script) == "Assets/CatMafiaBarManager.cs") return;
         Install();
     }
 
@@ -76,7 +77,7 @@ public static class CatMafiaCustomerSetup
         GameObjectUtility.RemoveMonoBehavioursWithMissingScript(setup);
         var manager = Undo.AddComponent<CatMafiaBarManager>(setup);
 
-        foreach (var go in Resources.FindObjectsOfTypeAll<GameObject>().Where(go => go.scene == scene && (go.name.StartsWith("Tall Stool") || go.name.StartsWith("Standard Stool"))))
+        foreach (var go in Resources.FindObjectsOfTypeAll<GameObject>().Where(go => go.scene == scene && CatMafiaChair.IsChairCandidate(go)))
         {
             if (!go.GetComponent<CatMafiaChair>()) Undo.AddComponent<CatMafiaChair>(go);
         }
@@ -168,21 +169,15 @@ public static class CatMafiaCustomerSetup
 
         string sitPath = "Assets/Sitting.fbx";
         string walkPath = modelIndex == 0 ? "Assets/c2.fbx" : "Assets/p3.fbx";
-        string idlePath = modelIndex == 0 ? "Assets/c.fbx" : "Assets/p.fbx";
         string drinkPath = modelIndex == 0 ? "Assets/c4.fbx" : "Assets/p4.fbx";
-        var sitClip = FirstClip(sitPath) ?? FindClip("Assets/Sitting.fbx", "sit") ?? FirstClip("Assets/Sitting.fbx");
-        var standClip = FindClip("Assets/Stand Up.fbx", "stand") ?? FirstClip("Assets/Stand Up.fbx");
-        var walkClip = FirstClip(walkPath) ?? standClip;
-        var idleClip = FirstClip(idlePath) ?? sitClip;
-        var drinkClip = FirstClip(drinkPath) ?? idleClip;
-        var fightClip = FindClip(AnimationPaths, "fight", "punch", "attack") ?? standClip ?? drinkClip;
+        var sitClip = FirstClip(sitPath);
+        var walkClip = FirstClip(walkPath);
+        var drinkClip = FirstClip(drinkPath);
         var defaultState = machine.AddState("Sit");
-        defaultState.motion = sitClip ? sitClip : standClip;
+        defaultState.motion = sitClip;
         machine.defaultState = defaultState;
         AddAlias(machine, "Walk", walkClip);
         AddAlias(machine, "Drink", drinkClip);
-        AddAlias(machine, "Fight", fightClip);
-        AddAlias(machine, "Idle", idleClip);
         EditorUtility.SetDirty(controller);
         AssetDatabase.SaveAssets();
         return controller;
@@ -226,8 +221,8 @@ public static class CatMafiaCustomerSetup
         if (!importer.importAnimation) { importer.importAnimation = true; changed = true; }
         if (importer.animationType != ModelImporterAnimationType.Generic) { importer.animationType = ModelImporterAnimationType.Generic; changed = true; }
         if (importer.avatarSetup != ModelImporterAvatarSetup.CreateFromThisModel) { importer.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel; changed = true; }
-        bool shouldLoop = path == "Assets/c2.fbx" || path == "Assets/p3.fbx";
-        bool shouldNotLoop = path == "Assets/c3.fbx" || path == "Assets/p2.fbx" || path == "Assets/Sitting.fbx";
+        bool shouldLoop = path == "Assets/c2.fbx" || path == "Assets/p3.fbx" || path == "Assets/Sitting.fbx";
+        bool shouldNotLoop = path == "Assets/c3.fbx" || path == "Assets/p2.fbx";
         if (shouldLoop || shouldNotLoop)
         {
             var clips = importer.clipAnimations.Length > 0 ? importer.clipAnimations : importer.defaultClipAnimations;
@@ -237,10 +232,32 @@ public static class CatMafiaCustomerSetup
                 bool loop = shouldLoop;
                 if (clip.loopTime != loop) { clip.loopTime = loop; clipChanged = true; }
                 if (clip.loopPose != loop) { clip.loopPose = loop; clipChanged = true; }
+                if (path == "Assets/Sitting.fbx")
+                {
+                    float seatedStart = Mathf.Round(clip.lastFrame * .6f);
+                    if (clip.firstFrame != seatedStart) { clip.firstFrame = seatedStart; clipChanged = true; }
+                }
             }
             if (clipChanged) { importer.clipAnimations = clips; changed = true; }
         }
         if (changed) importer.SaveAndReimport();
+    }
+
+    static bool CustomerAnimationsReady()
+    {
+        string[] requiredStates = { "Drink", "Sit", "Walk" };
+        foreach (var path in ControllerPaths)
+        {
+            var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
+            if (!controller || controller.layers.Length == 0) return false;
+            var states = controller.layers[0].stateMachine.states.Select(child => child.state.name).OrderBy(name => name).ToArray();
+            if (!states.SequenceEqual(requiredStates)) return false;
+        }
+
+        var importer = AssetImporter.GetAtPath("Assets/Sitting.fbx") as ModelImporter;
+        if (!importer) return false;
+        var clips = importer.clipAnimations.Length > 0 ? importer.clipAnimations : importer.defaultClipAnimations;
+        return clips.Length > 0 && clips.All(clip => clip.loopTime && clip.loopPose && clip.firstFrame >= clip.lastFrame * .55f);
     }
 
     static Material[] BuildCustomerMaterials()

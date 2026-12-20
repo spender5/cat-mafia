@@ -18,6 +18,7 @@ public sealed class CatMafiaBarManager : MonoBehaviour
     [SerializeField] int maximumCustomers = 13;
     [SerializeField] bool spawnOnPlay = true;
     float spawnTimer;
+    float chairRefreshTimer;
     int spawnCount;
     string spawnStatus = "Waiting for first customer";
     readonly List<CatMafiaChair> chairs = new List<CatMafiaChair>();
@@ -40,6 +41,13 @@ public sealed class CatMafiaBarManager : MonoBehaviour
 
     void Update()
     {
+        chairRefreshTimer -= Time.deltaTime;
+        if (chairRefreshTimer <= 0f)
+        {
+            chairRefreshTimer = 2f;
+            RefreshChairs();
+        }
+
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && Camera.main)
         {
             var ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
@@ -66,8 +74,12 @@ public sealed class CatMafiaBarManager : MonoBehaviour
     {
         chairs.Clear();
         chairs.AddRange(FindObjectsByType<CatMafiaChair>());
-        foreach (var table in FindObjectsByType<CatMafiaRoundTable>())
-            if (table) table.RegisterSeats();
+        foreach (var candidate in FindObjectsByType<Transform>())
+            if (CatMafiaChair.IsChairCandidate(candidate.gameObject))
+                chairs.Add(candidate.gameObject.AddComponent<CatMafiaChair>());
+        var tables = FindObjectsByType<CatMafiaRoundTable>();
+        if (tables.Length > 0) tables[0].RegisterSeats();
+        else foreach (var chair in chairs) if (chair) chair.SetRoundTable(null);
     }
 
     public CatMafiaCustomer SpawnCustomer()
