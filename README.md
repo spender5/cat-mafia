@@ -1,86 +1,163 @@
-# My Project Cat - Fixed Merge
+# My Project Cat
 
-A merged Unity game with a forest exploration world and a bar/tavern management mini-game. The player starts in a forest environment, can enter the tavern through a door, and manage coins/progress across scene transitions.
+**A Unity game combining forest exploration, third-person shooting, and tavern management.**
 
-## Changes Made
+Explore a fantasy forest, fight enemies, collect rewards, and visit a tavern where you can serve drinks, complete orders, manage your coins, and progress through the game.
 
-### 1. Forest as Default Map
-- `ProjectSettings/EditorBuildSettings.asset`: `Cats Mafia.unity` at build index 0
-- Bar at index 1, Main (old flat map) at index 2, SampleScene at index 3
+---
 
-### 2. Return Scene Fallback
-- `Assets/Scripts/SceneDoor.cs`: `ResolveReturnScene()` now returns `"Cats Mafia"` instead of `"Main"`
-- Exiting the tavern returns to the forest scene
+## Overview
 
-### 3. VegetationBendControl Fix
-- `Assets/Salma/Idyllic Fantasy Nature/Scripts/VegetationBendControl.cs`
-- Added null guard: if `_bendOrigin` is null, falls back to `PlayerController` transform
-- Added null check for `_material` array
-- Prevents `UnassignedReferenceException` in forest scene
+My Project Cat brings two gameplay experiences together in one connected world:
 
-### 4. GunPoser & Pistol References Restored
-- Both forest and Main scenes: `GunPoser.gun` set to pistol_001 prefab
-- `GunPoser.animator` set to correct Animator reference
-- `FightZone.gun` assigned to pistol_001
-- `FightZone.cameraFollow` assigned to CameraFollow component
-- Original Main Cat prefab restored: scale 0.02, `PlayerAnimator` controller
+- **Forest Exploration:** Explore an environment filled with vegetation, terrain, and interactive locations.
+- **Shooter Gameplay:** Play as the original shooter cat, fight enemies, and earn rewards.
+- **Tavern Management:** Enter the tavern to manage drinks, fulfill customer orders, and earn coins and XP.
+- **Persistent Progress:** Keep your coins and progress when moving between scenes.
 
-### 5. Original Shooter Cat Restored
-- From pre-merge backup/checkpoint: model, materials, animations, weapon positioning
-- Scale 0.02 under Player transform, Animator controller = `PlayerAnimator`
-- GunPoser + pistol_001 under right hand bone
-- FightZone gun/camera wiring functional
+## Features
 
-### 6. Black Mafia Cat in Bar Only
-- Black Mafia cat (guid `e40d2bcd`) preserved in Bar scene only
-- Forest and Main have the original shooter cat
-- Merge not reverted — all bar features preserved
+- Connected forest and tavern environments.
+- Third-person character movement and shooting.
+- Enemy encounters, timers, and chest rewards.
+- Interactive tavern entrance and exit.
+- Drink preparation and serving system.
+- Customer orders and management HUD.
+- In-game store and coin system.
+- XP and progression system.
+- Persistent inventory and progress across scene transitions.
 
-### 7. Main Scene Preserved
-- `Assets/Scenes/Main.unity` kept intact (not deleted)
-- Still has tavern/door/sign features; just not the default map
+## Game Scenes
 
-## Launch Instructions
+### 1. Forest World — Default Scene
 
-1. Open project in Unity Editor or run batchmode
-2. Build Settings shows 'Cats Mafia' (forest) at index 0
-3. Press Play — game starts in the forest world
-4. Original shooter cat is playable with movement and shooting
-5. Tavern entrance (at ~132, 14.5, 205.7) leads to Bar scene
-6. Bar exit (at 8.50, 0.05, 4.25) returns to forest with coins/progress preserved
-7. Coins/progress persist via `~/.config/unity3d/DefaultCompany/My project/inventory.json`
+The main exploration environment and starting point of the game.
 
-## Verified Working
+- Large forest environment with terrain and vegetation.
+- Original shooter cat character.
+- Weapon and shooting mechanics.
+- Enemy encounters and reward chests.
+- Tavern entrance connecting to the Bar scene.
 
-- Forest is build index 0 (default starting scene)
-- Original shooter cat with movement + shooting works
-- Tavern enter/exit functional with progress preservation
-- Coins and progress persistence works
-- VegetationBendControl no longer throws exceptions
-- Unity compile: 0 errors
-- Black Mafia cat inside bar only
-- All bar features (HUD, store, drinks, orders, coins, XP) preserved
+**Scene:** `Assets/Salma/Scenes/Cats Mafia.unity`
+
+### 2. Bar / Tavern
+
+A management mini-game inside the tavern.
+
+- Black Mafia cat character.
+- Drinks and serving mechanics.
+- Customer orders.
+- Store and HUD systems.
+- Coins and XP management.
+- Exit door returning to the forest.
+
+**Scene:** `Assets/Scenes/Bar.unity`
+
+### 3. Main Scene
+
+The original flat map is preserved as an additional scene. It is not the default starting location.
+
+**Scene:** `Assets/Scenes/Main.unity`
+
+## Scene Flow
+
+```text
+              Game Start
+                  |
+                  v
+          Forest World
+                  |
+                  v
+           Tavern Door
+                  |
+                  v
+             Bar Scene
+                  |
+                  v
+             Exit Door
+                  |
+                  v
+          Forest World
+```
+
+Coins and inventory progress are preserved when transitioning between the forest and tavern.
+
+## Technical Improvements
+
+The merge also includes several fixes and restorations:
+
+- Set the forest scene as the default build scene.
+- Updated the tavern return-scene fallback to `Cats Mafia`.
+- Fixed null-reference handling in `VegetationBendControl`.
+- Restored the original shooter cat model, materials, animations, and Animator controller.
+- Reconnected `GunPoser`, pistol prefab, and `FightZone` references.
+- Kept the Black Mafia cat exclusive to the Bar scene.
+- Preserved the original Main scene and existing tavern features.
+
+## Getting Started
+
+### Requirements
+
+- Unity Editor compatible with the project's Unity version.
+- Git (optional, for cloning the repository).
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/spender5/cat-mafia.git
+   ```
+
+2. Open **Unity Hub**.
+3. Select **Add Project from Disk**.
+4. Choose the cloned project folder.
+5. Open the project in Unity.
+6. Open **Build Profiles / Scene List** and verify that `Cats Mafia` is the first enabled scene.
+7. Press **Play** to start exploring.
+
+## Progress Persistence
+
+The game stores inventory and progression data locally:
+
+```text
+~/.config/unity3d/DefaultCompany/My project/inventory.json
+```
+
+This allows coins and inventory progress to remain available across scene transitions and game sessions.
 
 ## Project Structure
 
-- `Assets/Salma/Scenes/Cats Mafia.unity` — Forest world (default starting map)
-  - Terrain, trees, decorations, tavern exterior
-  - Tavern entrance leads to Bar scene
-  - Original shooter cat with movement and shooting
-  - FightZone with timer, enemies, chest rewards
+```text
+Assets/
+├── Salma/
+│   ├── Scenes/
+│   │   └── Cats Mafia.unity
+│   └── Idyllic Fantasy Nature/
+├── Scenes/
+│   ├── Bar.unity
+│   └── Main.unity
+├── Scripts/
+└── ...
+Packages/
+ProjectSettings/
+```
 
-- `Assets/Scenes/Bar.unity` — Bar/tavern interior
-  - Black Mafia cat inside the bar
-  - HUD, store, drinks system, orders, coins, XP persistence
-  - Exit door returns to forest
+## Development Status
 
-- `Assets/Scenes/Main.unity` — Old flat map (kept, not default)
-  - Tavern/door/sign features preserved
-  - Not used as starting scene
+The merged project has been checked for:
 
-## Git Repository
+- Forest default scene configuration.
+- Original shooter character restoration.
+- Shooting and weapon references.
+- Tavern scene transitions.
+- Inventory and coin persistence.
+- Vegetation null-reference handling.
+- Unity compilation with zero reported errors at the time of verification.
 
-Initialized at `/home/maro/My project-cat` with commits:
-- `ec647e45` — Fix merge: forest default map, original shooter cat restored, VegetationBendControl fix, GunPoser/pistol references, black Mafia cat in bar only
-- `09cbb4ce` — Add .gitignore for Unity project
-- `efe030c1` — Add README: game description, changes summary, and launch instructions
+Some gameplay behavior should still be tested in the Unity Editor after opening the project.
+
+---
+
+**Built with Unity.**
