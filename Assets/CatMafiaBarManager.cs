@@ -6,7 +6,26 @@ public sealed class CatMafiaBarManager : MonoBehaviour
 {
     public static int Money { get; private set; }
     static string hudMessage = "Customers are arriving";
+    public string SpawnStatus => spawnStatus;
+    public static string HudMessage => hudMessage;
+
+    // --- Bartender progression (XP + tavern level) ---
+    public static int Level { get; private set; } = 1;
+    public static int XpInLevel { get; private set; }
+    public static int TotalXp { get; private set; }
+    public static int ServedCount { get; private set; }
+    public static int LevelUpCount { get; private set; }
+    public static string LevelUpMessage { get; private set; } = "";
+    public static int XpForNextLevel => XpForLevel(Level);
+
+    /// <summary>XP needed to advance from <paramref name="level"/> to the next tavern level.</summary>
+    public static int XpForLevel(int level)
+    {
+        return 100 + Mathf.Max(0, level - 1) * 50;
+    }
     [SerializeField] GameObject[] catModels;
+    [Tooltip("Optional: model used for the rare mafia customer (black suit and fedora).")]
+    [SerializeField] GameObject mafiaModel;
     [SerializeField] Material[] customerMaterials;
     [SerializeField] Avatar[] customerAvatars;
     [SerializeField] RuntimeAnimatorController[] customerControllers;
@@ -23,8 +42,32 @@ public sealed class CatMafiaBarManager : MonoBehaviour
     string spawnStatus = "Waiting for first customer";
     readonly List<CatMafiaChair> chairs = new List<CatMafiaChair>();
 
+    static bool progressInitialized;
+
+    /// <summary>Makes sure a fresh play session starts clean even when domain reload is disabled.</summary>
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStaticsForNewSession()
+    {
+        progressInitialized = false;
+        CatMafiaStore.ResetAll();
+        Money = 0;
+        Level = 1;
+        XpInLevel = 0;
+        TotalXp = 0;
+        ServedCount = 0;
+        LevelUpCount = 0;
+        LevelUpMessage = "";
+        hudMessage = "Customers are arriving";
+    }
+
     void Start()
     {
+        // Coins, tavern level and store upgrades survive leaving and re-entering the tavern.
+        if (!progressInitialized)
+        {
+            progressInitialized = true;
+            ResetProgress();
+        }
         RefreshChairs();
         spawnTimer = spawnInterval;
         if (spawnOnPlay && !SpawnTableGroup() && !SpawnCustomer())
@@ -51,14 +94,36 @@ public sealed class CatMafiaBarManager : MonoBehaviour
         if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && Camera.main)
         {
             var ray = Camera.main.ScreenPointToRay(Mouse.current.position.ReadValue());
-            RaycastHit hit;
-            if (Physics.Raycast(ray, out hit))
+            CatMafiaCustomer customer = null;
+            float bestDistance = float.MaxValue;
+            foreach (var hit in Physics.RaycastAll(ray, 100f, ~0, QueryTriggerInteraction.Collide))
             {
-                var customer = hit.collider.GetComponentInParent<CatMafiaCustomer>();
-                if (customer)
+                var hitCustomer = hit.collider.GetComponentInParent<CatMafiaCustomer>();
+                if (hitCustomer && hit.distance < bestDistance) { bestDistance = hit.distance; customer = hitCustomer; }
+            }
+            if (!customer)
+            {
+                // Customers sit behind tables and stools, so fall back to the closest secret-holder near the click ray.
+                foreach (var candidate in FindObjectsByType<CatMafiaCustomer>())
                 {
-                    int payment;
-                    if (customer.Eavesdrop(out payment)) AddSecretMoney(payment);
+                    if (!candidate || !candidate.HasSecret) continue;
+                    float seatY = candidate.Chair ? candidate.Chair.SeatPoint.position.y : 0f;
+                    Vector3 center = candidate.transform.position + Vector3.up * Mathf.Max(1.4f, seatY + .9f);
+                    Vector3 toCenter = center - ray.origin;
+                    float along = Vector3.Dot(toCenter, ray.direction);
+                    if (along <= 0f || along >= bestDistance) continue;
+                    float perpendicular = Vector3.Cross(ray.direction, toCenter).magnitude;
+                    if (perpendicular < 1.15f) { bestDistance = along; customer = candidate; }
+                }
+            }
+            if (customer)
+            {
+                int payment;
+                if (customer.Eavesdrop(out payment))
+                {
+                    AddSecretMoney(payment);
+                    float seatY = customer.Chair ? customer.Chair.SeatPoint.position.y : 0f;
+                    CatMafiaFloatingText.Spawn(customer.transform.position + Vector3.up * (Mathf.Max(2.7f, seatY + 2.0f)), "+" + payment + " secret", new Color(1f, .84f, .42f), .55f);
                 }
             }
         }
@@ -75,11 +140,19 @@ public sealed class CatMafiaBarManager : MonoBehaviour
         chairs.Clear();
         chairs.AddRange(FindObjectsByType<CatMafiaChair>());
         foreach (var candidate in FindObjectsByType<Transform>())
-            if (CatMafiaChair.IsChairCandidate(candidate.gameObject))
-                chairs.Add(candidate.gameObject.AddComponent<CatMafiaChair>());
+        {
+            if (!CatMafiaChair.IsChairCandidate(candidate.gameObject)) continue;
+            chairs.Add(candidate.gameObject.AddComponent<CatMafiaChair>());
+        }
         var tables = FindObjectsByType<CatMafiaRoundTable>();
-        if (tables.Length > 0) tables[0].RegisterSeats();
+        if (tables.Length > 0) foreach (var table in tables) if (table) table.RegisterSeats();
         else foreach (var chair in chairs) if (chair) chair.SetRoundTable(null);
+    }
+
+    /// <summary>Shows a HUD toast when a store upgrade adds new tables, stools or bar space.</summary>
+    public void NotifyTavernExpanded()
+    {
+        hudMessage = "Tavern expanded! New seats are open for guests";
     }
 
     public CatMafiaCustomer SpawnCustomer()
@@ -90,7 +163,8 @@ public sealed class CatMafiaBarManager : MonoBehaviour
             if (candidateModel) usableModels.Add(candidateModel);
         if (usableModels.Count == 0) return null;
         var occupiedCustomers = FindObjectsByType<CatMafiaCustomer>();
-        if (occupiedCustomers.Length >= maximumCustomers) return null;
+        int maxCustomers = maximumCustomers + CatMafiaStore.TablesBought * 4 + CatMafiaStore.BarBought * 2;
+        if (occupiedCustomers.Length >= maxCustomers) return null;
         if (chairs.Count == 0) RefreshChairs();
         CatMafiaChair chair = null;
         foreach (var candidate in chairs)
@@ -109,7 +183,8 @@ public sealed class CatMafiaBarManager : MonoBehaviour
         foreach (var candidateModel in catModels) if (candidateModel) usableModels.Add(candidateModel);
         if (usableModels.Count == 0) return false;
         int occupiedCount = FindObjectsByType<CatMafiaCustomer>().Length;
-        if (occupiedCount + 4 > maximumCustomers) return false;
+        int maxCustomers = maximumCustomers + CatMafiaStore.TablesBought * 4 + CatMafiaStore.BarBought * 2;
+        if (occupiedCount + 4 > maxCustomers) return false;
 
         foreach (var table in tables)
         {
@@ -140,6 +215,12 @@ public sealed class CatMafiaBarManager : MonoBehaviour
         if (!chair || chair.IsOccupied) return null;
         int modelIndex = Random.Range(0, usableModels.Count);
         var model = usableModels[modelIndex];
+        if (isMafia && mafiaModel)
+        {
+            model = mafiaModel;
+            int mafiaIndex = System.Array.IndexOf(catModels, mafiaModel);
+            if (mafiaIndex >= 0) modelIndex = mafiaIndex;
+        }
         if (isMafia) spawnCount++;
         var customer = new GameObject(isMafia ? "Mafia Cat Customer" : "Tavern Cat Customer");
         customer.transform.position = entrance ? entrance.position : chair.CustomerRootPoint + Vector3.back * 3f;
@@ -195,15 +276,55 @@ public sealed class CatMafiaBarManager : MonoBehaviour
         return agent;
     }
 
-    public static void AddSecretMoney(int amount)
+    static void ResetProgress()
     {
-        Money += amount;
-        hudMessage = "Secret sold: +" + amount + " coins";
+        CatMafiaStore.ResetAll();
+        Money = 0;
+        Level = 1;
+        XpInLevel = 0;
+        TotalXp = 0;
+        ServedCount = 0;
+        LevelUpCount = 0;
+        LevelUpMessage = "";
+        hudMessage = "Customers are arriving";
     }
 
-    void OnGUI()
+    /// <summary>
+    /// Grants experience for a successfully served drink. When the XP bar fills, the tavern level
+    /// increases (with a small coin bonus) and the next level needs more XP.
+    /// </summary>
+    public static void AddXp(int amount)
     {
-        GUI.Box(new Rect(16, 16, 300, 92), "CAT MAFIA TAVERN\nCoins: " + Money + "\n" + spawnStatus + "\n" + hudMessage);
+        if (amount <= 0) return;
+        ServedCount++;
+        TotalXp += amount;
+        XpInLevel += amount;
+        int gained = 0;
+        int bonus = 0;
+        while (XpInLevel >= XpForLevel(Level))
+        {
+            XpInLevel -= XpForLevel(Level);
+            Level++;
+            gained++;
+            bonus += 5 * Level;
+        }
+        if (gained > 0)
+        {
+            if (bonus > 0) Money += bonus;
+            LevelUpMessage = "LEVEL UP!  Tavern Level " + Level + (bonus > 0 ? "  ·  +" + bonus + " bonus coins" : "");
+            LevelUpCount++;
+        }
+    }
+
+    public static void AddSecretMoney(int amount)
+    {
+        AddCoins(amount, "Secret sold: +" + amount + " coins");
+    }
+
+    public static void AddCoins(int amount, string message)
+    {
+        Money += amount;
+        if (!string.IsNullOrEmpty(message)) hudMessage = message;
     }
 }
 

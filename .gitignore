@@ -73,3 +73,15 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# IDE generated files
+.vs/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.sln
+*.slnx
+
+# Temporary merge/recovery files
+Assets/_Recovery/

@@ -22,6 +22,10 @@ public sealed class CatMafiaCustomer : MonoBehaviour
     public CatDrink PendingOrder => pendingOrder;
     public bool HasSecret { get; private set; }
     public int SecretValue { get; private set; }
+    public bool IsSeated => seated && !leaving && !resolved;
+    public bool IsLeaving => leaving;
+    public CatMafiaChair Chair => chair;
+    public static float GetDrinkStrength(CatDrink drink) => DrinkStrength(drink);
 
     float drunk, orderTimer, secretTimer;
     bool seated, leaving, resolved;
@@ -55,11 +59,11 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         BuildMeters();
         var labelObject = new GameObject("Customer order and role");
         labelObject.transform.SetParent(transform, false);
-        labelObject.transform.localPosition = meterOffset + Vector3.up * .34f;
+        labelObject.transform.localPosition = meterOffset + Vector3.up * .30f;
         orderLabel = labelObject.AddComponent<TextMesh>();
         orderLabel.font = RuntimeFont();
-        orderLabel.fontSize = 24;
-        orderLabel.characterSize = .012f;
+        orderLabel.fontSize = 100;
+        orderLabel.characterSize = .0105f;
         orderLabel.anchor = TextAnchor.LowerCenter;
         orderLabel.alignment = TextAlignment.Center;
         orderLabel.color = mafia ? new Color(1f, .62f, .42f) : Color.white;
@@ -82,6 +86,8 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         if (!collider) collider = gameObject.AddComponent<SphereCollider>();
         collider.center = new Vector3(0, .65f, 0);
         collider.radius = .45f;
+        // Trigger only: the customer stays clickable for eavesdropping but never blocks the player.
+        collider.isTrigger = true;
     }
 
     void Update()
@@ -102,6 +108,13 @@ public sealed class CatMafiaCustomer : MonoBehaviour
             return;
         }
         AnimateBody();
+        // Bar stools are much taller than the table stools, so lift the floating labels with the seat.
+        if (chair)
+        {
+            float seatLift = Mathf.Max(0f, chair.SeatPoint.position.y - .95f) * 1.4f;
+            if (meterCanvas) meterCanvas.transform.localPosition = meterOffset + Vector3.up * (seatLift + .08f);
+            if (orderLabel) orderLabel.transform.localPosition = meterOffset + Vector3.up * (seatLift + .30f);
+        }
 
         if (!hasPendingOrder)
         {
@@ -115,7 +128,7 @@ public sealed class CatMafiaCustomer : MonoBehaviour
             {
                 HasSecret = true;
                 SecretValue = Random.Range(18, 61);
-                LastOrder = "Whispering a secret (click to eavesdrop)";
+                LastOrder = "Secret! Click to eavesdrop";
             }
         }
         else secretTimer = 0f;
@@ -125,6 +138,11 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         if (orderLabel)
         {
             orderLabel.text = (mafia ? "MAFIA · " : "") + LastOrder;
+            Color labelColor = mafia ? new Color(1f, .66f, .44f) : new Color(1f, .96f, .88f);
+            if (HasSecret) labelColor = new Color(1f, .84f, .38f);
+            else if (drinking) labelColor = new Color(.66f, .95f, .68f);
+            else if (drunk > .7f) labelColor = new Color(.62f, .82f, 1f);
+            orderLabel.color = labelColor;
             if (Camera.main) orderLabel.transform.rotation = Quaternion.LookRotation(orderLabel.transform.position - Camera.main.transform.position);
         }
     }
@@ -199,6 +217,8 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         seatedRootOffset = 0f;
         transform.position = chair.CustomerRootPoint;
         transform.rotation = chair.SeatPoint.rotation;
+        var catAnimator = visualRoot ? visualRoot.GetComponentInChildren<CatMafiaCatAnimator>(true) : null;
+        if (catAnimator) catAnimator.SetSeatHeight(chair.SeatPoint.position.y);
         SetAnimation("Sit");
         orderTimer = Random.Range(2f, 4f);
     }
@@ -207,7 +227,7 @@ public sealed class CatMafiaCustomer : MonoBehaviour
     {
         pendingOrder = ChooseOrder();
         hasPendingOrder = true;
-        LastOrder = "Orders " + pendingOrder;
+        LastOrder = "Orders " + CatMafiaDrinks.DisplayName(pendingOrder);
     }
 
     public bool ServeDrink(CatDrink drink)
@@ -221,7 +241,7 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         hasPendingOrder = false;
         drinking = true;
         drunk = Mathf.Clamp01(drunk + strength);
-        LastOrder = "Drinks " + drink;
+        LastOrder = "Drinks " + CatMafiaDrinks.DisplayName(drink);
         orderTimer = Random.Range(5.5f, 9f);
         UpdateMeters();
         SetAnimation("Drink");
@@ -298,7 +318,7 @@ public sealed class CatMafiaCustomer : MonoBehaviour
     {
         payment = 0;
         if (!HasSecret || resolved) return false;
-        payment = SecretValue; HasSecret = false; LastOrder = "Secret sold for " + payment + " coins";
+        payment = SecretValue; HasSecret = false; secretTimer = 0f; LastOrder = "Secret sold (+" + payment + ")";
         SecretValue = 0;
         return true;
     }
@@ -340,10 +360,10 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         meterCanvas.transform.localRotation = Quaternion.identity;
         var canvas = meterCanvas.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.WorldSpace;
-        canvas.transform.localScale = Vector3.one * .008f;
-        var rect = canvas.GetComponent<RectTransform>(); rect.sizeDelta = new Vector2(180, 24);
-        drunkFill = MakeMeterBar(canvas.transform, new Vector2(25, 0), DrunkColor);
-        MakeMeterLabel(canvas.transform, "DRUNKNESS", new Vector2(-67, 0));
+        canvas.transform.localScale = Vector3.one * .0042f;
+        var rect = canvas.GetComponent<RectTransform>(); rect.sizeDelta = new Vector2(200, 34);
+        drunkFill = MakeMeterBar(canvas.transform, new Vector2(46, 0), DrunkColor);
+        MakeMeterLabel(canvas.transform, "DRUNKENNESS", new Vector2(-52, 0));
     }
 
     static void MakeMeterLabel(Transform parent, string value, Vector2 position)
@@ -351,12 +371,12 @@ public sealed class CatMafiaCustomer : MonoBehaviour
         var label = new GameObject(value, typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
         label.transform.SetParent(parent, false);
         var rect = label.GetComponent<RectTransform>();
-        rect.sizeDelta = new Vector2(58, 12);
+        rect.sizeDelta = new Vector2(100, 20);
         rect.anchoredPosition = position;
         var text = label.GetComponent<Text>();
         text.text = value;
         text.font = RuntimeFont();
-        text.fontSize = 7;
+        text.fontSize = 15;
         text.color = Color.white;
         text.alignment = TextAnchor.MiddleLeft;
     }
@@ -365,7 +385,7 @@ public sealed class CatMafiaCustomer : MonoBehaviour
     {
         var back = new GameObject("Meter background", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
         back.transform.SetParent(parent, false);
-        var br = back.GetComponent<RectTransform>(); br.sizeDelta = new Vector2(104, 8); br.anchoredPosition = pos;
+        var br = back.GetComponent<RectTransform>(); br.sizeDelta = new Vector2(94, 13); br.anchoredPosition = pos;
         back.GetComponent<Image>().color = new Color(.06f, .04f, .04f, .9f);
         var fill = new GameObject("Meter fill", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
         fill.transform.SetParent(back.transform, false);
